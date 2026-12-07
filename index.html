@@ -9,11 +9,27 @@
     :root{--n1:#061121;--n2:#0B1D33;--c:#32D5F5;--b:#168BFF;--t:#00C9A7;--tx:#e6f1fb;--mu:#8fa8c0;--bd:rgba(50,213,245,.2)}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,var(--n1),var(--n2)) fixed;color:var(--tx);line-height:1.65;overflow-x:hidden}
+    body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--n1);color:var(--tx);line-height:1.65;overflow-x:hidden}
+
+    /* Power BI Mountain Day-Night Animation Background (Subtle Transparency) */
+    #mt-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;opacity:.32}
+    #mt-bg svg{width:100%;height:100%;display:block}
+    #mt-shade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,17,33,.55) 0%,rgba(6,17,33,.78) 60%,rgba(6,17,33,.92) 100%)}
+    .mt-blue{animation:mt-blue 60s ease-in-out infinite}@keyframes mt-blue{0%{opacity:.5}5%{opacity:.3}11.67%{opacity:0}75%{opacity:0}79.17%{opacity:.8}83.33%{opacity:.7}90%{opacity:.1}95%{opacity:.3}100%{opacity:.5}}
+    .mt-day{animation:mt-day 60s ease-in-out infinite}@keyframes mt-day{0%{opacity:0}13.33%{opacity:0}26.67%{opacity:1}53.33%{opacity:1}66.67%{opacity:.5}73.33%{opacity:0}100%{opacity:0}}
+    .mt-stars{animation:mt-stars 60s ease-in-out infinite}@keyframes mt-stars{0%{opacity:.45}5%{opacity:.1}10%{opacity:0}78.33%{opacity:0}85%{opacity:.7}90%{opacity:1}95%{opacity:.8}100%{opacity:.45}}
+    .mt-moonvis{animation:mt-moonvis 60s ease-in-out infinite}@keyframes mt-moonvis{0%{opacity:0}80%{opacity:0}85%{opacity:.5}88.33%{opacity:1}95%{opacity:1}100%{opacity:0}}
+    .mt-bw{animation:mt-bw 60s ease-in-out infinite}@keyframes mt-bw{0%{opacity:0}6.67%{opacity:.9}10%{opacity:1}25%{opacity:.3}41.67%{opacity:0}66.67%{opacity:.7}73.33%{opacity:1}85%{opacity:0}100%{opacity:0}}
+    .mt-bd{animation:mt-bd 60s ease-in-out infinite}@keyframes mt-bd{0%{opacity:0}16.67%{opacity:.3}41.67%{opacity:1}66.67%{opacity:.3}73.33%{opacity:0}100%{opacity:0}}
+    .mt-sunx{animation:mt-sunx 60s linear infinite}.mt-suny{animation:mt-suny 60s linear infinite}
+    @keyframes mt-sunx{0%,1.67%{transform:translate(380px,0)}84.17%,100%{transform:translate(1720px,0)}}
+    @keyframes mt-suny{0%,1.67%{transform:translate(0,860px)}41.67%{transform:translate(0,250px)}84.17%,100%{transform:translate(0,860px)}}
+    .mt-moonpos{animation:mt-moonpos 60s ease-in-out infinite}@keyframes mt-moonpos{0%,73.33%{transform:translate(1560px,830px)}100%{transform:translate(1010px,235px)}}
+
     #cv{position:fixed;inset:0;z-index:0;pointer-events:none}
     nav,.sec{position:relative;z-index:1}
     a{color:var(--c);text-decoration:none}
-    nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 5%;background:rgba(6,17,33,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+    nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 5%;background:rgba(6,17,33,.76);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
     .br{font-weight:900;letter-spacing:.12em;background:linear-gradient(90deg,var(--c),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center}
     nav .br img{height:26px;vertical-align:middle;margin-right:8px}
     .lk{display:flex;gap:18px;font-size:.88rem;flex-wrap:wrap}.lk a{color:var(--mu);transition:.2s}.lk a:hover{color:var(--c)}
@@ -33,7 +49,7 @@
     .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);max-width:30ch;margin-bottom:12px}
     .meta{color:var(--mu);font-size:.9rem;margin-bottom:32px}
     .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-    .g{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:.3s}
+    .g{background:rgba(11,29,51,.55);border:1px solid var(--bd);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:.3s}
     .g:hover{border-color:var(--c);box-shadow:0 0 28px rgba(50,213,245,.18)}
     .gr{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
     #tmg{grid-template-columns:repeat(5,1fr);gap:14px}
@@ -45,18 +61,18 @@
     .in .bar i{width:var(--w)}.a4 i{background:var(--mu)}.a5 i{background:linear-gradient(90deg,var(--b),var(--c))}
     .up{color:#ff8a6b}.dn{color:var(--t)}
     .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-    .ac{border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.04)}
+    .ac{border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(11,29,51,.5)}
     .ac button{width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:18px 22px;font-size:1.02rem;display:flex;justify-content:space-between;gap:12px}
     .ac button:hover,.ac.o button{color:var(--c)}.ac button::after{content:"+";font-size:1.4rem;transition:.3s}.ac.o button::after{transform:rotate(45deg)}
     .ac div{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 22px;color:#c3d5e6}.ac.o div{max-height:260px;padding:0 22px 20px}
     .mp{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}@media(max-width:820px){.mp{grid-template-columns:1fr}}
     svg.eg{width:100%;height:auto}.eg path{fill:rgba(22,139,255,.08);stroke:var(--b);stroke-width:1.5}
     .pt{cursor:pointer}.pt circle.c{fill:var(--c);filter:drop-shadow(0 0 6px var(--c))}.pt circle.p{fill:none;stroke:var(--c);animation:pu 2s infinite;transform-box:fill-box;transform-origin:center}
-    .pt.on circle.c{fill:#fff}.pt text{fill:var(--mu);font-size:11px;pointer-events:none}.pt.on text{fill:#fff;font-weight:700}
+    .pt.on circle.c{fill:#fff}.pt text{fill:var(--mu);font-size:11.5px;pointer-events:none;font-weight:500}.pt.on text{fill:#fff;font-weight:700}
     @keyframes pu{from{r:5;opacity:1}to{r:18;opacity:0}}
-    .pb{margin:14px 0}.pb div{display:flex;justify-content:space-between;font-size:.88rem}.pb .bar{height:10px}.pb i{width:0;transition:width .7s ease}
+    .pb{margin:16px 0}.pb div{display:flex;justify-content:space-between;font-size:.9rem}.pb .bar{height:11px}.pb i{width:0;transition:width .7s ease}
     .tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-    .tb button{padding:10px 16px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--mu);transition:.25s}
+    .tb button{padding:10px 16px;border-radius:12px;border:1px solid var(--bd);background:rgba(11,29,51,.5);color:var(--mu);transition:.25s}
     .tb button.on,.tb button:hover{color:#04101f;background:linear-gradient(90deg,var(--c),var(--t));border-color:var(--c)}
     .tp{display:none;animation:fi .5s}.tp.on{display:block}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
     code{background:rgba(50,213,245,.1);padding:2px 8px;border-radius:6px;color:var(--c);font-size:.85rem;word-break:break-all}
@@ -66,7 +82,14 @@
     .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
     .th{padding:10px;cursor:zoom-in;overflow:hidden}.th img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;transition:.5s}.th:hover img{transform:scale(1.06)}.th figcaption{padding:10px 4px 2px;font-size:.9rem;color:#c3d5e6}
     .dl{margin-top:24px}
-    .tm{text-align:center;display:flex;flex-direction:column;align-items:center;padding:18px 14px}.av{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#04101f;background:linear-gradient(135deg,var(--c),var(--t))}.tm b{font-size:.95rem}.tm small{color:var(--c);display:block;margin:4px 0 8px;font-weight:600;font-size:.78rem}.tm p{font-size:.78rem;color:var(--mu);line-height:1.45}
+
+    /* Aligned Team Cards */
+    .tm{text-align:center;display:flex;flex-direction:column;align-items:center;padding:20px 14px}
+    .av{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#04101f;background:linear-gradient(135deg,var(--c),var(--t));flex:none}
+    .tm b{font-size:.95rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+    .tm small{color:var(--c);font-weight:600;font-size:.78rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:4px 0 8px}
+    .tm p{font-size:.78rem;color:var(--mu);line-height:1.45}
+
     footer{position:relative;z-index:1;text-align:center;padding:34px;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
     #ct{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;gap:10px;align-items:center;padding:10px 16px;border-radius:40px;background:rgba(6,17,33,.88);backdrop-filter:blur(14px);border:1px solid var(--c);box-shadow:0 0 30px rgba(50,213,245,.3)}
     #ct button{background:none;border:1px solid var(--bd);color:var(--c);border-radius:50%;width:38px;height:38px;font-size:1.1rem}#ct button:hover{background:var(--c);color:#04101f}#ct span{font-size:.85rem;min-width:60px;text-align:center}
@@ -85,7 +108,33 @@
   </style>
 </head>
 <body>
+  <!-- Animated Power BI Mountain Background -->
+  <div id="mt-bg" aria-hidden="true">
+    <svg viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040a"/><stop offset=".6" stop-color="#09122a"/><stop offset="1" stop-color="#101b38"/></linearGradient>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1328"/><stop offset=".55" stop-color="#22385f"/><stop offset="1" stop-color="#8d8fa2"/></linearGradient>
+        <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6db4"/><stop offset=".55" stop-color="#5b97d0"/><stop offset="1" stop-color="#d8e6ec"/></linearGradient>
+        <radialGradient id="gBloomW"><stop offset="0" stop-color="#ffc478" stop-opacity=".95"/><stop offset=".2" stop-color="#ff8c46" stop-opacity=".3"/><stop offset="1" stop-color="#dc5a3c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gBloomD"><stop offset="0" stop-color="#fffcf0"/><stop offset=".15" stop-color="#fff0cd" stop-opacity=".35"/><stop offset="1" stop-color="#ebf0ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gMoonHalo"><stop offset="0" stop-color="#c3d4ff" stop-opacity=".35"/><stop offset="1" stop-color="#a5bbf0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2c47"/><stop offset="1" stop-color="#061121"/></linearGradient>
+      </defs>
+      <rect width="1920" height="1280" fill="url(#gNight)"/>
+      <rect class="mt-blue" width="1920" height="1280" fill="url(#gBlue)" opacity=".8"/>
+      <rect class="mt-day" width="1920" height="1280" fill="url(#gDay)" opacity="0"/>
+      <g class="mt-stars" fill="#eef3ff">
+        <circle cx="345" cy="175" r="1.4"/><circle cx="1206" cy="181" r="1.2"/><circle cx="1429" cy="60" r="1.8"/><circle cx="829" cy="217" r="1.2"/><circle cx="1716" cy="80" r="1.6"/><circle cx="511" cy="90" r="1.2"/><circle cx="1004" cy="120" r="1.5"/><circle cx="1528" cy="310" r="1.7"/><circle cx="643" cy="159" r="1.5"/>
+      </g>
+      <g class="mt-moonpos"><g class="mt-moonvis"><circle r="140" fill="url(#gMoonHalo)"/><circle r="24" fill="#f6f3e8"/></g></g>
+      <g class="mt-sunx" style="mix-blend-mode:screen"><g class="mt-suny"><circle class="mt-bw" r="560" fill="url(#gBloomW)"/><circle class="mt-bd" r="420" fill="url(#gBloomD)"/><circle r="32" fill="#fffdf6"/></g></g>
+      <!-- Exact Mountain Ridge from Power BI Intro -->
+      <path d="M0,788L44,789L84,784L132,788L148,780L212,776L316,767L436,765L488,760L560,761L628,761L664,747L764,743L816,742L864,725L892,709L932,716L964,694L1024,699L1072,664L1120,652L1208,643L1256,635L1300,625L1360,643L1404,652L1428,680L1464,703L1536,721L1576,707L1684,689L1736,701L1760,690L1824,689L1920,672L1920,1280L0,1280Z" fill="url(#gMtn)"/>
+    </svg>
+  </div>
+  <div id="mt-shade" aria-hidden="true"></div>
   <canvas id="cv"></canvas><div id="pg"></div>
+
   <nav>
     <a class="br" href="#hero"><img src="05_Assets/Logos/Logo-Dark.png" alt="DATA NOVA">ATMOS-X</a>
     <div class="lk">
@@ -132,10 +181,10 @@
 
   <section class="sec" id="map">
     <h2 class="rv">Interactive Egypt map</h2>
-    <p class="sub rv">Hover over or tap any of the 9 governorates to compare its 2024 vs 2025 US AQI and PM10 levels.</p>
+    <p class="sub rv">Hover over or tap any of the 9 governorates to compare its 2024 vs 2025 US AQI levels.</p>
     <div class="mp rv">
       <div class="g"><svg class="eg" viewBox="0 0 460 380" id="sv"><path d="M18 25 L280 20 L312 85 L362 175 L440 330 L448 358 L18 358 Z"/></svg></div>
-      <div class="g" id="pn"></div>
+      <div class="g" id="pn" style="display:flex;flex-direction:column;justify-content:center"></div>
     </div>
   </section>
 
@@ -206,45 +255,41 @@
     $("#qa").innerHTML=Q.map(q=>`<div class="ac rv"><button>${q[0]}</button><div><p>${q[1]}</p></div></div>`).join("");
     $$(".ac button").forEach(b=>b.onclick=()=>{const a=b.parentNode,o=a.classList.contains("o");$$(".ac").forEach(x=>x.classList.remove("o"));if(!o)a.classList.add("o")});
 
-    /* Interactive Map: Hover + Click + 2024 vs 2025 AQI Comparison */
+    /* Interactive Map: AQI Only + Clean Non-Overlapping Labels */
+    // [Name, Region, AvgAQI, AQI_2024, AQI_2025, x, y, dx, anchor]
     const G=[
-      ["Matrouh","Coastal",49.74,48.30,51.18,22.45,97,27],
-      ["Alexandria","Coastal",62.73,60.90,64.56,30.09,190,40],
-      ["Beheira","Agricultural",66.10,64.20,68.00,30.39,214,66],
-      ["Dakahlia","Agricultural",66.91,65.00,68.82,30.44,252,40],
-      ["Sharqia","Agricultural",71.12,69.10,73.14,33.83,272,70],
-      ["Cairo","Industrial",78.32,76.05,80.59,41.75,250,98],
-      ["Giza","Industrial",78.32,76.10,80.54,41.75,226,112],
-      ["Red Sea","Coastal",66.26,64.35,68.17,41.70,345,215],
-      ["Aswan","Desert",134.81,130.95,138.67,202.91,305,335]
+      ["Matrouh","Coastal",49.74,48.30,51.18,95,32,12,"start"],
+      ["Alexandria","Coastal",62.73,60.90,64.56,192,44,-12,"end"],
+      ["Beheira","Agricultural",66.10,64.20,68.00,210,72,-12,"end"],
+      ["Dakahlia","Agricultural",66.91,65.00,68.82,250,42,12,"start"],
+      ["Sharqia","Agricultural",71.12,69.10,73.14,268,72,12,"start"],
+      ["Cairo","Industrial",78.32,76.05,80.59,250,104,12,"start"],
+      ["Giza","Industrial",78.32,76.10,80.54,226,118,-12,"end"],
+      ["Red Sea","Coastal",66.26,64.35,68.17,345,215,12,"start"],
+      ["Aswan","Desert",134.81,130.95,138.67,305,335,12,"start"]
     ];
     const cat=a=>a<=50?"Good":a<=100?"Moderate":"Unhealthy for Sensitive Groups";
-    $("#sv").insertAdjacentHTML("beforeend",G.map((g,i)=>`<g class="pt" data-i="${i}" tabindex="0"><circle class="p" cx="${g[6]}" cy="${g[7]}" r="5"/><circle class="c" cx="${g[6]}" cy="${g[7]}" r="6"/><text x="${g[6]+10}" y="${g[7]+4}">${g[0]}</text></g>`).join(""));
+    $("#sv").insertAdjacentHTML("beforeend",G.map((g,i)=>`<g class="pt" data-i="${i}" tabindex="0"><circle class="p" cx="${g[5]}" cy="${g[6]}" r="5"/><circle class="c" cx="${g[5]}" cy="${g[6]}" r="6"/><text x="${g[5]+g[7]}" y="${g[6]+4}" text-anchor="${g[8]}">${g[0]}</text></g>`).join(""));
     function sel(i){
       const g=G[i],diff=((g[4]-g[3])/g[3]*100).toFixed(1);
       $$(".pt").forEach((p,j)=>p.classList.toggle("on",j==i));
       $("#pn").innerHTML=`
-        <h3 style="color:var(--c);font-size:1.5rem">${g[0]}</h3>
-        <p style="color:var(--mu);margin-bottom:10px">${g[1]} region · ${cat(g[2])}</p>
+        <h3 style="color:var(--c);font-size:1.7rem;margin-bottom:4px">${g[0]}</h3>
+        <p style="color:var(--mu);margin-bottom:14px">${g[1]} region · ${cat(g[2])}</p>
         <div class="pb">
           <div><span>US AQI · 2024 vs 2025</span><b class="${diff>0?'up':'dn'}">${diff>0?'+':''}${diff}% YoY</b></div>
-          <div style="font-size:.8rem;color:var(--mu);margin-top:6px"><span>2024</span><b>${g[3].toFixed(2)}</b></div>
+          <div style="font-size:.82rem;color:var(--mu);margin-top:10px"><span>2024 Average</span><b>${g[3].toFixed(2)}</b></div>
           <div class="bar"><i style="background:var(--mu)"></i></div>
-          <div style="font-size:.8rem;color:var(--c);margin-top:4px"><span>2025</span><b>${g[4].toFixed(2)}</b></div>
+          <div style="font-size:.82rem;color:var(--c);margin-top:8px"><span>2025 Average</span><b>${g[4].toFixed(2)}</b></div>
           <div class="bar"><i style="background:linear-gradient(90deg,var(--b),var(--c))"></i></div>
         </div>
-        <div class="pb">
-          <div><span>PM10 (WHO annual guideline: 15)</span><b>${g[5]} µg/m³</b></div>
-          <div class="bar"><i style="background:linear-gradient(90deg,var(--t),var(--c))"></i></div>
-        </div>
-        <p style="font-size:.83rem;color:var(--mu)">2-Year Avg AQI: <b style="color:var(--tx)">${g[2]}</b> · PM10 is ${(g[5]/15).toFixed(1)}× the WHO guideline.</p>
+        <p style="font-size:.88rem;color:var(--mu);margin-top:8px">2-Year Combined Average US AQI: <b style="color:var(--tx)">${g[2]}</b></p>
       `;
       const f=$$("#pn .bar i");
       f[0].offsetWidth;
       requestAnimationFrame(()=>{
         f[0].style.width=Math.min(g[3]/150*100,100)+"%";
         f[1].style.width=Math.min(g[4]/150*100,100)+"%";
-        f[2].style.width=Math.min(g[5]/210*100,100)+"%";
       });
     }
     $$(".pt").forEach(p=>{
@@ -255,7 +300,7 @@
     });
     sel(8);
 
-    /* Pipeline tabs + Silent Source Code Fetch (No External Links) */
+    /* Pipeline tabs */
     const RAW="https://raw.githubusercontent.com/salahaldienahmed/Atmos-X-Egypt/main/";
     const PY=["02_Scripts/Python/01_Data_Extraction_and_Export.py","02_Scripts/Python/02_Data_Cleaning.py"];
     const SQ=["02_Scripts/SQL/03_ETL_SQL_Pipeline.sql"];
@@ -284,7 +329,7 @@
     });
     addEventListener("scroll",()=>{const h=document.documentElement;$("#pg").style.width=scrollY/(h.scrollHeight-h.clientHeight)*100+"%"},{passive:true});
 
-    /* Team (Single Row on Desktop) */
+    /* Team (Single Row + Aligned Baselines) */
     const M=[
       ["Salah Al-Dien Ahmed","Team Leader & Junior Data Analyst","Project Management, Power Query, Data Modeling, Excel Dashboard & UI/UX"],
       ["Abdelrhman Mohamed Sharaf","Data Engineer","Python Data Collection, Pre-processing & SQL Server ETL (Joins & Unions)"],
