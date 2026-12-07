@@ -56,6 +56,22 @@ flowchart LR
 | **Gaseous Pollutants (SO₂, NO₂, O₃, CO)** | **SO₂: 17.25 \| O₃: 78.13 µg/m³** | **Cairo & Giza** lead in combustion gases (`SO₂: 46.03`, `NO₂: 31.39`); **Red Sea** leads in Ozone (`104.5` in 2025) |
 | **Wind Speed, Gusts & Pressure** | **12.30 \| 25.16 km/h \| 1011.1 hPa** | **Red Sea** recorded peak wind gusts (`35.02 km/h`); overall wind speed dropped `-13.26%` YoY |
 
+## 📈 Excel Executive Dashboard Previews
+
+<details open>
+<summary><strong>Click to expand/collapse Excel Dashboard Pages (4 Views)</strong></summary>
+<br>
+
+| 1. Executive Overview | 2. Air Quality Trends |
+| :---: | :---: |
+| ![Excel Overview](Assets%20/Excel_Previews/1_Overview.jpg) | ![Excel Air Quality](Assets%20/Excel_Previews/2_Air_Quality.jpg) |
+
+| 3. Weather & Climate | 4. Governorates Comparison |
+| :---: | :---: |
+| ![Excel Weather](Assets%20/Excel_Previews/3_Weather_Climate.jpg) | ![Excel Governorates](Assets%20/Excel_Previews/4_Governorates.jpg) |
+
+</details>
+
 ## 🖥️ Power BI Dashboard Previews
 
 <details open>
@@ -77,22 +93,6 @@ flowchart LR
 | 7. Executive Summary & Recommendations | 8. WHO Annual Guideline Tooltip |
 | :---: | :---: |
 | ![Info](Assets%20/PowerBI_Previews/7_Info.png) | <img src="Assets%20/PowerBI_Previews/8_Tooltip.png" width="380"> |
-
-</details>
-
-## 📈 Excel Executive Dashboard Previews
-
-<details open>
-<summary><strong>Click to expand/collapse Excel Dashboard Pages (4 Views)</strong></summary>
-<br>
-
-| 1. Executive Overview | 2. Air Quality Trends |
-| :---: | :---: |
-| ![Excel Overview](Assets%20/Excel_Previews/1_Overview.jpg) | ![Excel Air Quality](Assets%20/Excel_Previews/2_Air_Quality.jpg) |
-
-| 3. Weather & Climate | 4. Governorates Comparison |
-| :---: | :---: |
-| ![Excel Weather](Assets%20/Excel_Previews/3_Weather_Climate.jpg) | ![Excel Governorates](Assets%20/Excel_Previews/4_Governorates.jpg) |
 
 </details>
 
