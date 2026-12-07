@@ -66,9 +66,11 @@
     .ac button:hover,.ac.o button{color:var(--c)}.ac button::after{content:"+";font-size:1.4rem;transition:.3s}.ac.o button::after{transform:rotate(45deg)}
     .ac div{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 22px;color:#c3d5e6}.ac.o div{max-height:260px;padding:0 22px 20px}
     .mp{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}@media(max-width:820px){.mp{grid-template-columns:1fr}}
-    svg.eg{width:100%;height:auto}.eg path{fill:rgba(22,139,255,.08);stroke:var(--b);stroke-width:1.5}
-    .pt{cursor:pointer}.pt circle.c{fill:var(--c);filter:drop-shadow(0 0 6px var(--c))}.pt circle.p{fill:none;stroke:var(--c);animation:pu 2s infinite;transform-box:fill-box;transform-origin:center}
-    .pt.on circle.c{fill:#fff}.pt text{fill:var(--mu);font-size:11.5px;pointer-events:none;font-weight:500}.pt.on text{fill:#fff;font-weight:700}
+    svg.eg{width:100%;height:auto;display:block}
+    .eg path.eg-border{fill:url(#egGrad);stroke:var(--c);stroke-width:1.75;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(50,213,245,.14))}
+    .eg path.eg-nile{fill:none;stroke:rgba(50,213,245,.28);stroke-width:1.2;stroke-dasharray:3 3;stroke-linecap:round}
+    .pt{cursor:pointer}.pt circle.c{fill:var(--c);filter:drop-shadow(0 0 6px var(--c));transition:r .2s,fill .2s}.pt circle.p{fill:none;stroke:var(--c);animation:pu 2s infinite;transform-box:fill-box;transform-origin:center}
+    .pt.on circle.c{fill:#fff;r:7}.pt text{fill:var(--mu);font-size:11.5px;pointer-events:none;font-weight:500;transition:fill .2s}.pt.on text{fill:#fff;font-weight:700}
     @keyframes pu{from{r:5;opacity:1}to{r:18;opacity:0}}
     .pb{margin:16px 0}.pb div{display:flex;justify-content:space-between;font-size:.9rem}.pb .bar{height:11px}.pb i{width:0;transition:width .7s ease}
     .tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
@@ -183,7 +185,56 @@
     <h2 class="rv">Interactive Egypt map</h2>
     <p class="sub rv">Hover over or tap any of the 9 governorates to compare its 2024 vs 2025 US AQI levels.</p>
     <div class="mp rv">
-      <div class="g"><svg class="eg" viewBox="0 0 460 380" id="sv"><path d="M18 25 L280 20 L312 85 L362 175 L440 330 L448 358 L18 358 Z"/></svg></div>
+      <div class="g">
+        <svg class="eg" viewBox="0 0 460 380" id="sv">
+          <defs>
+            <linearGradient id="egGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#168BFF" stop-opacity=".18"/>
+              <stop offset="55%" stop-color="#32D5F5" stop-opacity=".08"/>
+              <stop offset="100%" stop-color="#00C9A7" stop-opacity=".05"/>
+            </linearGradient>
+          </defs>
+          <!-- Realistic Egypt outline: Mediterranean coast, Nile Delta, Sinai Peninsula, Gulf of Suez & Red Sea coast, South & West borders -->
+          <path class="eg-border" d="
+            M 24 46
+            Q 95 42 165 39
+            Q 212 36 248 39
+            Q 268 41 282 46
+            L 296 36
+            L 312 24
+            L 326 20
+            L 335 32
+            L 348 48
+            L 364 66
+            L 368 82
+            L 350 93
+            L 334 97
+            L 322 86
+            L 312 72
+            L 304 84
+            L 316 108
+            L 342 148
+            L 370 195
+            L 398 245
+            L 422 292
+            L 436 332
+            L 440 356
+            L 390 357
+            L 320 357
+            L 24 357
+            Z
+          "/>
+          <!-- Subtle Nile River guide line -->
+          <path class="eg-nile" d="
+            M 326 326
+            Q 318 285 304 242
+            Q 288 195 274 150
+            Q 264 115 256 78
+            L 238 48
+            M 256 78 L 278 48
+          "/>
+        </svg>
+      </div>
       <div class="g" id="pn" style="display:flex;flex-direction:column;justify-content:center"></div>
     </div>
   </section>
@@ -255,18 +306,18 @@
     $("#qa").innerHTML=Q.map(q=>`<div class="ac rv"><button>${q[0]}</button><div><p>${q[1]}</p></div></div>`).join("");
     $$(".ac button").forEach(b=>b.onclick=()=>{const a=b.parentNode,o=a.classList.contains("o");$$(".ac").forEach(x=>x.classList.remove("o"));if(!o)a.classList.add("o")});
 
-    /* Interactive Map: AQI Only + Clean Non-Overlapping Labels */
+    /* Interactive Map: AQI Only + Clean Non-Overlapping Labels Positioned Inside Egypt */
     // [Name, Region, AvgAQI, AQI_2024, AQI_2025, x, y, dx, anchor]
     const G=[
-      ["Matrouh","Coastal",49.74,48.30,51.18,95,32,12,"start"],
-      ["Alexandria","Coastal",62.73,60.90,64.56,192,44,-12,"end"],
-      ["Beheira","Agricultural",66.10,64.20,68.00,210,72,-12,"end"],
-      ["Dakahlia","Agricultural",66.91,65.00,68.82,250,42,12,"start"],
-      ["Sharqia","Agricultural",71.12,69.10,73.14,268,72,12,"start"],
-      ["Cairo","Industrial",78.32,76.05,80.59,250,104,12,"start"],
-      ["Giza","Industrial",78.32,76.10,80.54,226,118,-12,"end"],
-      ["Red Sea","Coastal",66.26,64.35,68.17,345,215,12,"start"],
-      ["Aswan","Desert",134.81,130.95,138.67,305,335,12,"start"]
+      ["Matrouh","Coastal",49.74,48.30,51.18,95,68,12,"start"],
+      ["Alexandria","Coastal",62.73,60.90,64.56,232,50,-12,"end"],
+      ["Beheira","Agricultural",66.10,64.20,68.00,244,76,-12,"end"],
+      ["Dakahlia","Agricultural",66.91,65.00,68.82,276,62,12,"start"],
+      ["Sharqia","Agricultural",71.12,69.10,73.14,292,88,12,"start"],
+      ["Cairo","Industrial",78.32,76.05,80.59,276,116,12,"start"],
+      ["Giza","Industrial",78.32,76.10,80.54,254,128,-12,"end"],
+      ["Red Sea","Coastal",66.26,64.35,68.17,366,225,-12,"end"],
+      ["Aswan","Desert",134.81,130.95,138.67,330,326,-12,"end"]
     ];
     const cat=a=>a<=50?"Good":a<=100?"Moderate":"Unhealthy for Sensitive Groups";
     $("#sv").insertAdjacentHTML("beforeend",G.map((g,i)=>`<g class="pt" data-i="${i}" tabindex="0"><circle class="p" cx="${g[5]}" cy="${g[6]}" r="5"/><circle class="c" cx="${g[5]}" cy="${g[6]}" r="6"/><text x="${g[5]+g[7]}" y="${g[6]+4}" text-anchor="${g[8]}">${g[0]}</text></g>`).join(""));
