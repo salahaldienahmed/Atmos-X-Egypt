@@ -3,528 +3,177 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Atmos-X | Egyptian Air Quality & Weather Analytics</title>
+  <title>ATMOS-X | DATA NOVA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #061121;
-      --bg2: #0a1b33;
-      --blue: #168BFF;
-      --cyan: #32D5F5;
-      --teal: #00C9A7;
-      --excel: #21D07A;
-      --pbi: #F2C811;
-      --text: #F5F8FC;
-      --muted: #91A4B7;
-      --glass: rgba(255, 255, 255, 0.04);
-      --border: rgba(50, 213, 245, 0.16);
+      --bg: #071426;
+      --bg2: #0b1d33;
+      --b: #168BFF;
+      --c: #32D5F5;
+      --t: #00C9A7;
+      --xl: #21D07A;
+      --pb: #F2C811;
+      --w: #F5F8FC;
+      --g: #91A4B7;
+      --gl: rgba(11, 29, 51, 0.58);
+      --bd: rgba(50, 213, 245, 0.18);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
       background: var(--bg);
-      color: var(--text);
+      color: var(--w);
       font: 400 16px/1.65 'Manrope', system-ui, sans-serif;
       overflow-x: hidden;
     }
-    #progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100;
-      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--teal));
+
+    /* Blurred Dashboard Background + Canvas */
+    #bg-img {
+      position: fixed; inset: 0; z-index: -3;
+      background: url('05_Assets/PowerBI_Previews/1_Intro.png') center/cover no-repeat;
+      filter: blur(10px) saturate(1.15) brightness(0.32);
+      transform: scale(1.08);
     }
-    #bg-canvas {
-      position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1;
-      background: radial-gradient(circle at 20% 20%, #0d2545 0%, var(--bg) 60%);
+    #bg-overlay {
+      position: fixed; inset: 0; z-index: -2;
+      background: linear-gradient(180deg, rgba(7,20,38,0.55) 0%, rgba(7,20,38,0.88) 55%, rgba(7,20,38,0.96) 100%);
+      pointer-events: none;
     }
+    #cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    #pg { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--b), var(--c), var(--t)); z-index: 100; }
 
     /* Navbar */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(6, 17, 33, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 12px 5vw;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(7, 20, 38, 0.8); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--bd);
+      display: flex; align-items: center; gap: 14px; padding: 10px 4vw;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: .04em; }
-    .brand img { height: 34px; width: auto; }
-    .nav-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
-      padding: 6px 13px; border-radius: 99px; white-space: nowrap; transition: .25s;
+    nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+    nav .brand img { height: 32px; width: auto; }
+    nav .links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+    nav .links a {
+      color: var(--g); text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border-radius: 99px; white-space: nowrap; transition: .25s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(50, 213, 245, 0.14); }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    nav .links a:hover, nav .links a.on { color: var(--w); background: rgba(50, 213, 245, 0.16); }
 
     /* Buttons */
     .btn {
-      font: 700 12px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase;
-      padding: 12px 22px; border-radius: 99px; border: 1px solid var(--cyan);
-      color: var(--text); background: transparent; cursor: pointer; text-decoration: none;
+      font: 700 12px 'Manrope', sans-serif; letter-spacing: .1em; text-transform: uppercase;
+      padding: 13px 24px; border-radius: 99px; border: 1px solid var(--c);
+      color: var(--w); background: transparent; cursor: pointer; text-decoration: none;
       transition: .3s; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
     }
-    .btn.primary { background: linear-gradient(100deg, var(--teal), var(--cyan)); border: 0; color: #04101f; }
-    .btn.sm { padding: 8px 14px; font-size: 11px; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -8px var(--cyan); }
+    .btn.p { background: linear-gradient(100deg, var(--b), var(--c)); border: 0; color: #04101f; }
+    .btn.sm { padding: 8px 15px; font-size: 11px; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -8px var(--c); }
 
-    /* Sections */
+    /* Layout & Typography */
     section { position: relative; padding: 100px 6vw; max-width: 1280px; margin: auto; }
-    .label {
-      font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .2em;
-      color: var(--teal); text-transform: uppercase; margin-bottom: 12px; display: block;
-    }
-    h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; }
-    h2 { font-size: clamp(28px, 4.2vw, 48px); font-weight: 800; margin-bottom: 16px; }
-    .sub { color: var(--muted); max-width: 760px; margin-bottom: 40px; font-size: 1.05em; }
-    .grad {
-      background: linear-gradient(100deg, var(--teal), var(--cyan) 55%, var(--blue));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
+    .lab { font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .2em; color: var(--c); text-transform: uppercase; margin-bottom: 12px; display: block; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; }
+    h2 { font-size: clamp(28px, 4.2vw, 50px); font-weight: 800; margin-bottom: 16px; max-width: 900px; }
+    .sub { color: var(--g); max-width: 760px; margin-bottom: 40px; font-size: 1.05em; }
+    .grad { background: linear-gradient(100deg, var(--c), var(--b) 55%, var(--t)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     /* Hero */
     #hero {
-      min-height: 100vh; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; text-align: center; padding-top: 120px;
+      max-width: none; min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; padding-top: 100px;
     }
-    .hero-logo { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 0 32px rgba(0, 201, 167, 0.28)); margin-bottom: 12px; }
-    .powered { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 6px; }
-    .nova-logo { width: 125px; height: auto; margin-bottom: 26px; opacity: .92; }
-    .hero-title { font-size: clamp(32px, 5.2vw, 64px); font-weight: 800; max-width: 920px; margin-bottom: 16px; }
-    .hero-desc { color: var(--muted); max-width: 700px; margin-bottom: 32px; font-size: 1.08em; }
+    .hero-logos { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; opacity: .95; }
+    .hero-logos img.ax { height: 64px; width: auto; filter: drop-shadow(0 0 24px rgba(50,213,245,0.35)); }
+    .hero-logos img.dn { height: 34px; width: auto; opacity: .88; }
+    .h1 { font-size: clamp(54px, 11vw, 138px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .h2 { font: 600 clamp(13px, 1.8vw, 20px) 'JetBrains Mono', monospace; letter-spacing: .55em; color: var(--c); margin: 10px 0 20px; }
+    .h3 { font-size: clamp(18px, 2.4vw, 26px); font-weight: 400; margin-bottom: 12px; }
+    .h4 { color: var(--g); max-width: 660px; margin-bottom: 34px; }
     .cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-    .badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 34px; }
-    .badge {
-      font: 600 12px 'JetBrains Mono', monospace; color: var(--cyan);
-      background: var(--glass); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 99px;
-    }
 
     /* Cards & Grids */
-    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
     .grid-2 { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
     .card {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px; backdrop-filter: blur(10px);
-      transition: .35s;
+      background: var(--gl); border: 1px solid var(--bd); border-radius: 20px;
+      padding: 26px; backdrop-filter: blur(12px); transition: .35s;
     }
-    .card:hover {
-      transform: translateY(-5px); border-color: rgba(50, 213, 245, 0.5);
-      box-shadow: 0 18px 46px -20px rgba(0, 201, 167, 0.45);
+    .card:hover { transform: translateY(-5px); border-color: rgba(50, 213, 245, 0.5); box-shadow: 0 18px 46px -20px rgba(22, 139, 255, 0.5); }
+    .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(22,139,255,.25), rgba(0,201,167,.2)); margin-bottom: 16px; font-size: 20px; }
+    .num { font: 800 42px/1 'Manrope', sans-serif; color: var(--c); margin-bottom: 12px; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p, .card li { color: var(--g); font-size: .95em; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .pill { display: inline-block; font: 600 11px 'JetBrains Mono', monospace; color: var(--c); border: 1px solid var(--bd); border-radius: 99px; padding: 3px 10px; margin: 3px 4px 3px 0; }
+
+    /* Accordion Questions */
+    .q-btn {
+      width: 100%; text-align: left; cursor: pointer; color: var(--w); font: 600 17px 'Manrope', sans-serif;
+      display: flex; gap: 16px; align-items: center; padding: 18px 22px; margin-bottom: 10px;
+      background: var(--gl); border: 1px solid var(--bd); border-radius: 16px; transition: .3s;
     }
-    .kpi-val { font: 800 clamp(28px, 3.6vw, 40px)/1.1 'Manrope', sans-serif; color: var(--cyan); margin: 8px 0; }
-    .kpi-title { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-    .kpi-note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
-    .tag { display: inline-block; font: 600 11px 'JetBrains Mono', monospace; padding: 3px 10px; border-radius: 99px; background: rgba(0, 201, 167, 0.14); color: var(--teal); margin-top: 10px; }
+    .q-btn b { font: 600 13px 'JetBrains Mono', monospace; color: var(--c); }
+    .q-btn:hover, .q-btn.on { border-color: var(--c); background: rgba(50, 213, 245, 0.1); }
+    .q-panel { max-height: 0; overflow: hidden; transition: .4s ease; color: var(--g); padding: 0 22px; }
+    .q-panel.on { max-height: 220px; padding: 4px 22px 20px; }
+
+    /* Interactive Egypt Map */
+    .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: stretch; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+    #map-box { background: radial-gradient(circle at 40% 40%, #0e2d52, #071528); border-radius: 20px; border: 1px solid var(--bd); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    #map-svg { width: 100%; height: auto; max-height: 410px; }
+    .dot { fill: var(--c); cursor: pointer; transition: .3s; }
+    .dot:hover, .dot.on { fill: #fff; filter: drop-shadow(0 0 8px var(--c)); }
+    .pr { fill: none; stroke: var(--c); animation: pr 2.4s infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pr { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+    .map-lbl { fill: #cfe3f5; font: 600 11px 'Manrope', sans-serif; pointer-events: none; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 13px; }
+    .bar-row span:first-child { width: 88px; color: var(--g); flex: none; }
+    .bar-track { flex: 1; height: 9px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--b), var(--c), var(--t)); border-radius: 99px; transition: width .6s ease; }
+    .bar-row em { font-style: normal; font-weight: 700; min-width: 56px; text-align: right; color: var(--w); }
 
     /* Interactive Pipeline */
-    .pipe { display: flex; gap: 12px; overflow-x: auto; padding: 8px 2px 20px; }
-    .step {
-      flex: 1 0 175px; cursor: pointer; text-align: left; color: var(--text);
-      font: 700 15px 'Manrope', sans-serif; background: var(--glass);
-      border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-      transition: .3s; position: relative;
+    .pipe { display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px 20px; }
+    .st {
+      flex: 1 0 165px; cursor: pointer; text-align: left; color: var(--w); font: 600 14px 'Manrope', sans-serif;
+      background: var(--gl); border: 1px solid var(--bd); border-radius: 16px; padding: 16px; transition: .3s;
     }
-    .step small { display: block; color: var(--teal); font: 600 11px 'JetBrains Mono', monospace; margin-bottom: 6px; }
-    .step:hover, .step.active { border-color: var(--cyan); background: rgba(50, 213, 245, 0.12); transform: translateY(-4px); }
-    .pipe-detail { margin-top: 8px; border-left: 3px solid var(--teal); }
+    .st small { display: block; color: var(--c); font: 600 11px 'JetBrains Mono', monospace; margin-bottom: 5px; }
+    .st:hover, .st.on { border-color: var(--c); background: rgba(50, 213, 245, 0.14); transform: translateY(-4px); }
+    .code-box { background: #040d1a; border: 1px solid var(--bd); border-radius: 14px; overflow: hidden; margin-top: 16px; font: 13px/1.6 'JetBrains Mono', monospace; }
+    .code-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #0a1a30; border-bottom: 1px solid var(--bd); color: var(--g); font-size: 12px; }
+    .code-head i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; display: inline-block; }
+    .code-head i:nth-child(2) { background: #febc2e; }
+    .code-head i:nth-child(3) { background: #28c840; }
+    .code-head b { margin-left: 6px; flex: 1; color: var(--w); }
+    .code-body { padding: 14px 16px; overflow-x: auto; color: #cfe3f5; white-space: pre; max-height: 280px; }
+    .pipe-imgs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 18px; }
 
-    /* Dashboard Showcases */
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
-    .shot-card {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden; transition: .35s;
-    }
-    .shot-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
-    .shot-card.excel:hover { border-color: var(--excel); box-shadow: 0 16px 40px -20px rgba(33, 208, 122, 0.5); }
-    .shot-card.pbi:hover { border-color: var(--pbi); box-shadow: 0 16px 40px -20px rgba(242, 200, 17, 0.45); }
-    .shot-wrap { position: relative; aspect-ratio: 16 / 9.4; background: #030a14; cursor: zoom-in; overflow: hidden; }
+    /* Dashboard & Pipeline Shots */
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+    .shot-card { background: var(--gl); border: 1px solid var(--bd); border-radius: 18px; overflow: hidden; transition: .35s; }
+    .shot-card:hover { transform: translateY(-5px); border-color: var(--c); }
+    .shot-card.xl:hover { border-color: var(--xl); box-shadow: 0 16px 40px -20px rgba(33,208,122,0.5); }
+    .shot-card.pb:hover { border-color: var(--pb); box-shadow: 0 16px 40px -20px rgba(242,200,17,0.45); }
+    .shot-wrap { position: relative; aspect-ratio: 16 / 9.3; background: #030a14; cursor: zoom-in; overflow: hidden; }
     .shot-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; transition: .45s; }
     .shot-card:hover .shot-wrap img { transform: scale(1.03); }
-    .zoom-pill {
-      position: absolute; right: 12px; bottom: 12px; font: 600 11px 'JetBrains Mono', monospace;
-      background: rgba(6, 17, 33, 0.85); border: 1px solid var(--border);
-      color: var(--text); padding: 4px 10px; border-radius: 99px;
-    }
+    .zoom-pill { position: absolute; right: 12px; bottom: 12px; font: 600 11px 'JetBrains Mono', monospace; background: rgba(7,20,38,0.88); border: 1px solid var(--bd); color: var(--w); padding: 4px 11px; border-radius: 99px; }
     .shot-meta { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
-    .shot-meta h3 { font-size: 16px; font-weight: 700; }
-    .shot-meta span { font: 600 11px 'JetBrains Mono', monospace; color: var(--muted); }
-
-    /* Team */
-    .member-role { font: 600 12px 'JetBrains Mono', monospace; color: var(--teal); margin-bottom: 8px; display: block; }
+    .shot-meta h3 { font-size: 15.5px; margin: 0; }
+    .shot-meta span { font: 600 11px 'JetBrains Mono', monospace; color: var(--g); }
 
     /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200; background: rgba(3, 9, 18, 0.95);
-      display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 12px; border: 1px solid var(--border); transition: transform .3s; cursor: zoom-in; }
-    .lightbox img.zoomed { transform: scale(1.65); cursor: zoom-out; }
-    .lb-caption { margin-top: 14px; color: var(--muted); font: 600 13px 'JetBrains Mono', monospace; }
-    .lb-btn {
-      position: fixed; background: rgba(255,255,255,0.08); border: 1px solid var(--border);
-      color: #fff; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; cursor: pointer;
-    }
-    .lb-btn:hover { background: rgba(50, 213, 245, 0.25); }
-    #lb-close { top: 20px; right: 24px; }
-    #lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
-    #lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
-
-    /* Reveal & Presentation Mode */
-    .reveal { opacity: 0; transform: translateY(28px); transition: .8s cubic-bezier(.2, .7, .2, 1); }
-    .reveal.in { opacity: 1; transform: none; }
-    body.pres .nav-links { display: none; }
-    body.pres { font-size: 18px; }
-
-    footer { text-align: center; padding: 48px 6vw; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
-    @media (max-width: 720px) {
-      section { padding: 76px 5vw; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .nav-actions .hide-sm { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <div id="progress"></div>
-  <canvas id="bg-canvas"></canvas>
-
-  <nav>
-    <a class="brand" href="#hero">
-      <img src="05_Assets/Logos/Atmos-X_Dark.png" alt="Atmos-X">
-    </a>
-    <div class="nav-links">
-      <a href="#kpis">KPIs</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#excel">Excel Dashboard</a>
-      <a href="#powerbi">Power BI</a>
-      <a href="#team">Team</a>
-    </div>
-    <div class="nav-actions">
-      <button class="btn sm hide-sm" id="pres-btn" title="Toggle Presentation Mode">Present</button>
-      <a class="btn primary sm" href="https://github.com/salahaldienahmed/Atmos-X-Egypt" target="_blank">GitHub Repo</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <img class="hero-logo" src="05_Assets/Logos/Atmos-X_Dark.png" alt="Atmos-X Logo">
-    <div class="powered">Powered by</div>
-    <img class="nova-logo" src="05_Assets/Logos/Logo-Dark.png" alt="DATA NOVA Logo">
-    <h1 class="hero-title">Egyptian Governorates <span class="grad">Air Quality & Weather</span> Analytics</h1>
-    <p class="hero-desc">
-      End-to-end environmental intelligence monitoring air quality, pollutants, and YoY climate shifts across
-      <strong>9 Egyptian governorates (2024–2025)</strong> — transforming Open-Meteo API data into executive Glassmorphism dashboards.
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#excel">Explore Dashboards</a>
-      <a class="btn" href="#pipeline">View Architecture</a>
-    </div>
-    <div class="badges">
-      <span class="badge">Python API</span>
-      <span class="badge">SQL Server (T-SQL)</span>
-      <span class="badge">Power Query (M)</span>
-      <span class="badge">Excel Executive</span>
-      <span class="badge">Power BI & DAX</span>
-    </div>
-  </section>
-
-  <!-- KPIs -->
-  <section id="kpis" class="reveal">
-    <span class="label">01 // Key Findings (2024–2025)</span>
-    <h2>Environmental <span class="grad">KPIs & Climate Shifts</span></h2>
-    <p class="sub">Two-year analytical benchmark covering Industrial, Coastal, Agricultural, and Desert regions across Egypt.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="kpi-title">Average US AQI (0–500)</div>
-        <div class="kpi-val">74.92</div>
-        <div class="kpi-note">Rose <strong>+5.9% YoY</strong> (72.76 → 77.07). <strong>Matrouh</strong> is cleanest at 49.74.</div>
-        <span class="tag">+5.9% YoY Shift</span>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Temp & Humidity</div>
-        <div class="kpi-val">23.68°C</div>
-        <div class="kpi-note">Avg Humidity <strong>52.40%</strong>. Summer avg 30.7°C, Winter 16.2°C (-0.97% YoY).</div>
-        <span class="tag">9 Governorates</span>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Particulates (PM2.5 | PM10)</div>
-        <div class="kpi-val">19.6 | 52.8</div>
-        <div class="kpi-note"><strong>Aswan</strong> recorded extreme dust spikes (Avg AQI: 134.81, PM10: 202.91 µg/m³).</div>
-        <span class="tag">Dust Alert</span>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Gases (SO₂ | O₃)</div>
-        <div class="kpi-val">17.3 | 78.1</div>
-        <div class="kpi-note"><strong>Cairo & Giza</strong> lead in combustion gases; <strong>Red Sea</strong> leads in Ozone (104.5).</div>
-        <span class="tag">µg/m³ Avg</span>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Wind Speed & Gusts</div>
-        <div class="kpi-val">12.3 km/h</div>
-        <div class="kpi-note">Peak gusts in <strong>Red Sea</strong> (35.02 km/h); overall wind dropped -13.26% YoY.</div>
-        <span class="tag">1011.1 hPa</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PIPELINE -->
-  <section id="pipeline" class="reveal">
-    <span class="label">02 // Architecture</span>
-    <h2>End-to-End <span class="grad">Data Pipeline</span></h2>
-    <p class="sub">Click any stage below to inspect the tools, scripts, and data modeling logic behind Atmos-X.</p>
-    <div class="pipe" id="pipe-steps">
-      <button class="step active" data-idx="0"><small>STEP 01</small>Python API Extraction</button>
-      <button class="step" data-idx="1"><small>STEP 02</small>Python & SQL ETL</button>
-      <button class="step" data-idx="2"><small>STEP 03</small>Power Query (M)</button>
-      <button class="step" data-idx="3"><small>STEP 04</small>Star Schema & DAX</button>
-      <button class="step" data-idx="4"><small>STEP 05</small>Excel & Power BI</button>
-    </div>
-    <div class="card pipe-detail" id="pipe-info"></div>
-  </section>
-
-  <!-- EXCEL DASHBOARD (FIRST) -->
-  <section id="excel" class="reveal">
-    <div class="section-head">
-      <div>
-        <span class="label" style="color:var(--excel)">03 // Excel Executive Dashboard</span>
-        <h2>Excel <span class="grad">Executive Views</span> (4 Pages)</h2>
-      </div>
-      <a class="btn sm" style="border-color:var(--excel)" href="03_Dashboards/Excel/04_AtmosX_Excel_Project.xlsm" download>Download .XLSM</a>
-    </div>
-    <div class="grid-2">
-      <div class="shot-card excel">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/Excel_Previews/1_Overview.jpg', 'Excel 1/4 — Executive Overview')">
-          <img src="05_Assets/Excel_Previews/1_Overview.jpg" alt="Excel Executive Overview" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>1. Executive Overview</h3><span>EXCEL</span></div>
-      </div>
-      <div class="shot-card excel">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/Excel_Previews/2_Air_Quality.jpg', 'Excel 2/4 — Air Quality Trends')">
-          <img src="05_Assets/Excel_Previews/2_Air_Quality.jpg" alt="Excel Air Quality" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>2. Air Quality Trends</h3><span>EXCEL</span></div>
-      </div>
-      <div class="shot-card excel">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/Excel_Previews/3_Weather_Climate.jpg', 'Excel 3/4 — Weather & Climate')">
-          <img src="05_Assets/Excel_Previews/3_Weather_Climate.jpg" alt="Excel Weather & Climate" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>3. Weather & Climate</h3><span>EXCEL</span></div>
-      </div>
-      <div class="shot-card excel">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/Excel_Previews/4_Governorates.jpg', 'Excel 4/4 — Governorates Comparison')">
-          <img src="05_Assets/Excel_Previews/4_Governorates.jpg" alt="Excel Governorates Comparison" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>4. Governorates Comparison</h3><span>EXCEL</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- POWER BI DASHBOARD (SECOND / FINALE) -->
-  <section id="powerbi" class="reveal">
-    <div class="section-head">
-      <div>
-        <span class="label" style="color:var(--pbi)">04 // Power BI Interactive Report</span>
-        <h2>Power BI <span class="grad">Analytical Suite</span> (8 Views)</h2>
-      </div>
-      <a class="btn sm" style="border-color:var(--pbi)" href="03_Dashboards/PowerBI/05_AtmosX_PowerBI_Dashboard.pbix" download>Download .PBIX</a>
-    </div>
-    <div class="grid-2">
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/1_Intro.png', 'Power BI 1/8 — Intro & Live Overview')">
-          <img src="05_Assets/PowerBI_Previews/1_Intro.png" alt="Intro & Live Overview" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>1. Intro & Live Overview</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/2_Weather.png', 'Power BI 2/8 — Weather Analytics')">
-          <img src="05_Assets/PowerBI_Previews/2_Weather.png" alt="Weather Analytics" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>2. Weather Analytics</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/3_Air_Quality.png', 'Power BI 3/8 — Air Quality & Particulates')">
-          <img src="05_Assets/PowerBI_Previews/3_Air_Quality.png" alt="Air Quality & Particulates" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>3. Air Quality & Particulates</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/4_Air_Pollutants.png', 'Power BI 4/8 — Air Pollutants (Gases & Dust)')">
-          <img src="05_Assets/PowerBI_Previews/4_Air_Pollutants.png" alt="Air Pollutants" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>4. Air Pollutants (Gases & Dust)</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/5_Wind_Condition.png', 'Power BI 5/8 — Wind Condition Analysis')">
-          <img src="05_Assets/PowerBI_Previews/5_Wind_Condition.png" alt="Wind Condition Analysis" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>5. Wind Condition Analysis</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/6_Climate_Change.png', 'Power BI 6/8 — Climate Change (2024 vs. 2025)')">
-          <img src="05_Assets/PowerBI_Previews/6_Climate_Change.png" alt="Climate Change" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>6. Climate Change (2024 vs. 2025)</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/7_Info.png', 'Power BI 7/8 — Executive Summary & Recommendations')">
-          <img src="05_Assets/PowerBI_Previews/7_Info.png" alt="Executive Summary" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>7. Executive Summary & Recommendations</h3><span>POWER BI</span></div>
-      </div>
-      <div class="shot-card pbi">
-        <div class="shot-wrap" onclick="openLightbox('05_Assets/PowerBI_Previews/8_Tooltip.png', 'Power BI 8/8 — WHO Annual Guideline Tooltip')">
-          <img src="05_Assets/PowerBI_Previews/8_Tooltip.png" alt="WHO Guideline Tooltip" loading="lazy">
-          <span class="zoom-pill">Click to Zoom</span>
-        </div>
-        <div class="shot-meta"><h3>8. WHO Annual Guideline Tooltip</h3><span>TOOLTIP</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEAM -->
-  <section id="team" class="reveal">
-    <span class="label">05 // DATA NOVA Team</span>
-    <h2>Meet the <span class="grad">Analytics Team</span></h2>
-    <p class="sub">DEPI Data Analysis Track — Supervised by <strong>Eng. Kareem Bakli</strong>.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="member-role">Team Leader & Junior Data Analyst</span>
-        <h3>Salah Al-Dien Ahmed</h3>
-        <p class="kpi-note">Project Management, Power Query Preprocessing, Data Modeling, Excel Executive Dashboard, and UI/UX Design.</p>
-      </div>
-      <div class="card">
-        <span class="member-role">Data Engineer</span>
-        <h3>Abdelrhman M. Sharaf</h3>
-        <p class="kpi-note">Automated Data Collection via Python, Preprocessing, and SQL Server ETL Integration (Joins & Unions).</p>
-      </div>
-      <div class="card">
-        <span class="member-role">BI Developer</span>
-        <h3>Mohamed Osama Roshdy</h3>
-        <p class="kpi-note">Python Data Collection, DAX & TMDL Engineering, Data Visualization, and Power BI Dashboard Architecture.</p>
-      </div>
-      <div class="card">
-        <span class="member-role">Business / Research Analyst</span>
-        <h3>Ahmed Ekramy Elnaggar</h3>
-        <p class="kpi-note">Domain Research, Environmental Problem & Solution Mapping, Business Requirements, and Documentation.</p>
-      </div>
-      <div class="card">
-        <span class="member-role">QA / Research Analyst</span>
-        <h3>Mostafa Mohamed Gaber</h3>
-        <p class="kpi-note">Domain Research, Data Validation, KPI Identification, and Environmental Strategy Support.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <strong>Atmos-X</strong> — Powered by <strong>DATA NOVA Team</strong> | DEPI Data Analysis Track
-  </footer>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <button class="lb-btn" id="lb-close" onclick="closeLightbox()">&times;</button>
-    <button class="lb-btn" id="lb-prev" onclick="stepLightbox(-1)">&#8249;</button>
-    <img id="lb-img" src="" alt="Preview" onclick="this.classList.toggle('zoomed')">
-    <button class="lb-btn" id="lb-next" onclick="stepLightbox(1)">&#8250;</button>
-    <div class="lb-caption" id="lb-cap"></div>
-  </div>
-
-  <script>
-    // 1. Scroll Progress & Reveal
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-    });
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    // 2. Presentation Mode
-    document.getElementById('pres-btn').onclick = () => document.body.classList.toggle('pres');
-
-    // 3. Interactive Pipeline Details
-    const pipeData = [
-      { title: "01. Python API Extraction", desc: "Automated hourly & daily environmental data extraction from Open-Meteo API across 9 Egyptian governorates (2024–2025). File: 02_Scripts/Python/01_Data_Extraction_and_Export.py" },
-      { title: "02. Python Cleaning & SQL Server ETL", desc: "Handling missing values, uniting datasets (UNION ALL), joining Air Quality + Weather + Daily tables, and date standardization in T-SQL. Files: 02_Data_Cleaning.py & 03_ETL_SQL_Pipeline.sql" },
-      { title: "03. Power Query (M-Code)", desc: "Final analytical shaping, custom columns, regional classification (Industrial, Coastal, Agricultural, Desert), and data type optimization for Excel & Power BI." },
-      { title: "04. Star Schema Modeling & DAX", desc: "Clean Star Schema (Fact_Weather connected to Dim_Date, Dim_Governorate, Dim_WeatherCode, Dim_AQI_Category) plus DAX measures for YoY shifts & WHO annual guidelines." },
-      { title: "05. Glassmorphism Executive Dashboards", desc: "Dark-themed interactive executive reporting: 4-view Macro-Enabled Excel Dashboard (.xlsm) and 8-view Power BI Interactive Suite (.pbix) with custom WHO tooltips." }
-    ];
-    const pipeInfo = document.getElementById('pipe-info');
-    function renderPipe(i) {
-      pipeInfo.innerHTML = `<h3 style="margin-bottom:8px;color:var(--cyan)">${pipeData[i].title}</h3><p style="color:var(--muted)">${pipeData[i].desc}</p>`;
-    }
-    renderPipe(0);
-    document.querySelectorAll('.step').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.step').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderPipe(+btn.dataset.idx);
-      };
-    });
-
-    // 4. Lightbox with Gallery Navigation
-    const gallery = [
-      ['05_Assets/Excel_Previews/1_Overview.jpg', 'Excel 1/4 — Executive Overview'],
-      ['05_Assets/Excel_Previews/2_Air_Quality.jpg', 'Excel 2/4 — Air Quality Trends'],
-      ['05_Assets/Excel_Previews/3_Weather_Climate.jpg', 'Excel 3/4 — Weather & Climate'],
-      ['05_Assets/Excel_Previews/4_Governorates.jpg', 'Excel 4/4 — Governorates Comparison'],
-      ['05_Assets/PowerBI_Previews/1_Intro.png', 'Power BI 1/8 — Intro & Live Overview'],
-      ['05_Assets/PowerBI_Previews/2_Weather.png', 'Power BI 2/8 — Weather Analytics'],
-      ['05_Assets/PowerBI_Previews/3_Air_Quality.png', 'Power BI 3/8 — Air Quality & Particulates'],
-      ['05_Assets/PowerBI_Previews/4_Air_Pollutants.png', 'Power BI 4/8 — Air Pollutants (Gases & Dust)'],
-      ['05_Assets/PowerBI_Previews/5_Wind_Condition.png', 'Power BI 5/8 — Wind Condition Analysis'],
-      ['05_Assets/PowerBI_Previews/6_Climate_Change.png', 'Power BI 6/8 — Climate Change (2024 vs. 2025)'],
-      ['05_Assets/PowerBI_Previews/7_Info.png', 'Power BI 7/8 — Executive Summary & Recommendations'],
-      ['05_Assets/PowerBI_Previews/8_Tooltip.png', 'Power BI 8/8 — WHO Annual Guideline Tooltip']
-    ];
-    let curIdx = 0;
-    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
-    function openLightbox(src, cap) {
-      curIdx = gallery.findIndex(g => g[0] === src);
-      if (curIdx < 0) curIdx = 0;
-      lbImg.src = src; lbImg.classList.remove('zoomed'); lbCap.textContent = cap;
-      lb.classList.add('open');
-    }
-    function closeLightbox() { lb.classList.remove('open'); }
-    function stepLightbox(dir) {
-      curIdx = (curIdx + dir + gallery.length) % gallery.length;
-      lbImg.src = gallery[curIdx][0]; lbImg.classList.remove('zoomed'); lbCap.textContent = gallery[curIdx][1];
-    }
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') stepLightbox(1);
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-    });
-
-    // 5. Lightweight Atmospheric Particles Canvas
-    const c = document.getElementById('bg-canvas'), ctx = c.getContext('2d');
-    let W, H, pts = [];
-    function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
-    resize(); window.addEventListener('resize', resize);
-    for (let i = 0; i < 45; i++) pts.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35, r: Math.random()*2+1 });
-    (function loop() {
-      ctx.clearRect(0, 0, W, H);
-      pts.forEach(p => {
-        p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = 'rgba(50,213,245,0.35)'; ctx.fill();
-      });
-      requestAnimationFrame(loop);
-    })();
-  </script>
-</body>
-</html>
+    .lb { position: fixed; inset: 0; z-index: 200; background: rgba(3, 9, 18, 0.96); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
+    .lb.on { display: flex; }
+    .lb img { max-width: 92vw; max-height: 82vh; border-radius: 12px; border: 1px solid var(--bd); transition: transform .3s; cursor: zoom-in; }
+    .lb img.z { transform: scale(1.65); cursor: zoom-out; }
+    .lb p { margin-top: 14px; color: var(--g); font: 600 13px 'JetBrains Mono', monospace; text-align: center; }
+    .lb button { position: fixed; background: rgba(255,255,255,0.09); border: 1px solid var(--bd); color: #fff; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; cursor: pointer; }
+    .lb button:hover { background: rgba(50, 213, 245, 0.25); }
+    #lb-x { top: 20px; right: 24px; }
+    #lb-p { left: 20px; top: 50%; transform: translateY(-50%); }
