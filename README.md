@@ -129,7 +129,7 @@ flowchart LR
 - **Ahmed Ekramy Elnaggar (Business / Research Analyst):** Domain Research, Identifying Environmental Problems & Solutions, Business Requirements Gathering, and Documentation.
 - **Mohamed Osama Roshdy (BI Developer):** Data Collection via Python, DAX/TMDL Development, Data Visualization, and Power BI Dashboard Engineering.
 - **Mostafa Mohamed Gaber (Quality Assurance / Research Analyst):** Domain Research, Data Validation, KPI Identification, and Assisting in Problem-Solving Strategies.
-- **Salah Al-Dien Ahmed Salah (Team Leader & Junior Data Analyst):** Project Management, Workflow Verification, Data Pre-processing via Power Query (Excel & Power BI), Data Modeling, Excel Executive Dashboard Design, UI/UX Development, GitHub Repository Management, and Interactive Web Portfolio.
+- **Salah Al-Dien Ahmed Salah (Team Leader & Data Analyst):** Project Management, Workflow Verification, Data Pre-processing via Power Query (Excel & Power BI), Data Modeling, Excel Executive Dashboard Design, UI/UX Development, GitHub Repository Management, and Interactive Web Portfolio.
 
 ## 🎓 Instructor
 **Eng. Kareem Bakli**
