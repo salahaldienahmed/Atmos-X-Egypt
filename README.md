@@ -1,9 +1,9 @@
 <div align="center">
   <!-- لوجو Atmos-X الأساسي بحجم كبير وبارز -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Assets/Logos/Atmos-X_Dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="Assets/Logos/Atmos-X_Dark.png">
-    <img alt="Atmos-X Logo" src="Assets/Logos/Atmos-X_Dark.png" width="380">
+    <source media="(prefers-color-scheme: dark)" srcset="Assets%20/Logos/Atmos-X_Dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="Assets%20/Logos/Atmos-X_Dark.png">
+    <img alt="Atmos-X Logo" src="Assets%20/Logos/Atmos-X_Dark.png" width="380">
   </picture>
 
   <!-- كلمة Powered by بحجم صغير ومسافة رأسية ضيقة -->
@@ -11,9 +11,9 @@
 
   <!-- لوجو DATA NOVA بحجم متوسط وواضح كختم فرعي -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Assets/Logos/Logo-Dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="Assets/Logos/Logo-Light.png">
-    <img alt="DATA NOVA Logo" src="Assets/Logos/Logo-Dark.png" width="140">
+    <source media="(prefers-color-scheme: dark)" srcset="Assets%20/Logos/Logo-Dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="Assets%20/Logos/Logo-Light.png">
+    <img alt="DATA NOVA Logo" src="Assets%20/Logos/Logo-Dark.png" width="140">
   </picture>
 </div>
 
@@ -64,19 +64,19 @@ flowchart LR
 
 | 1. Intro & Live Overview | 2. Weather Analytics |
 | :---: | :---: |
-| ![Intro](Assets/PowerBI_Previews/1_Intro.png) | ![Weather](Assets/PowerBI_Previews/2_Weather.png) |
+| ![Intro](Assets%20/PowerBI_Previews/1_Intro.png) | ![Weather](Assets%20/PowerBI_Previews/2_Weather.png) |
 
 | 3. Air Quality & Particulates | 4. Air Pollutants (Gases & Dust) |
 | :---: | :---: |
-| ![Air Quality](Assets/PowerBI_Previews/3_Air_Quality.png) | ![Air Pollutants](Assets/PowerBI_Previews/4_Air_Pollutants.png) |
+| ![Air Quality](Assets%20/PowerBI_Previews/3_Air_Quality.png) | ![Air Pollutants](Assets%20/PowerBI_Previews/4_Air_Pollutants.png) |
 
 | 5. Wind Condition Analysis | 6. Climate Change (2024 vs. 2025) |
 | :---: | :---: |
-| ![Wind Condition](Assets/PowerBI_Previews/5_Wind_Condition.png) | ![Climate Change](Assets/PowerBI_Previews/6_Climate_Change.png) |
+| ![Wind Condition](Assets%20/PowerBI_Previews/5_Wind_Condition.png) | ![Climate Change](Assets%20/PowerBI_Previews/6_Climate_Change.png) |
 
 | 7. Executive Summary & Recommendations | 8. WHO Annual Guideline Tooltip |
 | :---: | :---: |
-| ![Info](Assets/PowerBI_Previews/7_Info.png) | <img src="Assets/PowerBI_Previews/8_Tooltip.png" width="380"> |
+| ![Info](Assets%20/PowerBI_Previews/7_Info.png) | <img src="Assets%20/PowerBI_Previews/8_Tooltip.png" width="380"> |
 
 </details>
 
@@ -88,11 +88,11 @@ flowchart LR
 
 | 1. Executive Overview | 2. Air Quality Trends |
 | :---: | :---: |
-| ![Excel Overview](Assets/Excel_Previews/1_Overview.jpg) | ![Excel Air Quality](Assets/Excel_Previews/2_Air_Quality.jpg) |
+| ![Excel Overview](Assets%20/Excel_Previews/1_Overview.jpg) | ![Excel Air Quality](Assets%20/Excel_Previews/2_Air_Quality.jpg) |
 
 | 3. Weather & Climate | 4. Governorates Comparison |
 | :---: | :---: |
-| ![Excel Weather](Assets/Excel_Previews/3_Weather_Climate.jpg) | ![Excel Governorates](Assets/Excel_Previews/4_Governorates.jpg) |
+| ![Excel Weather](Assets%20/Excel_Previews/3_Weather_Climate.jpg) | ![Excel Governorates](Assets%20/Excel_Previews/4_Governorates.jpg) |
 
 </details>
 
