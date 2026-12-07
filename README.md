@@ -33,17 +33,17 @@ An end-to-end data analytics project aimed at monitoring, evaluating, and compar
 flowchart LR
     A([Python API\nExtraction]) --> B[(Python Cleaning &\nSQL ETL Pipeline)]
     B --> C{{Power Query\nM-Code}}
-    C --> D[(Star Schema\nModeling & DAX)]
+    C --> D[(Star Schema\nModeling & DAX/TMDL)]
     D --> E([Excel Executive\nDashboard])
     D --> F([Power BI Interactive\nDashboard])
 ```
 
 ## 🛠️ Tools & Technologies Used
 <div align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL" />
-  <img src="https://img.shields.io/badge/Microsoft_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel" />
-  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" />
+  <img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)" alt="Python" />
+  <img src="[https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)" alt="SQL" />
+  <img src="[https://img.shields.io/badge/Microsoft_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white](https://img.shields.io/badge/Microsoft_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)" alt="Excel" />
+  <img src="[https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)" alt="Power BI" />
 </div>
 
 ## 📊 KPIs & Key Findings (2024–2025)
@@ -80,19 +80,39 @@ flowchart LR
 
 | 1. Intro & Live Overview | 2. Weather Analytics |
 | :---: | :---: |
-| ![Intro](05_Assets/PowerBI_Previews/1_Intro.png) | ![Weather](05_Assets/PowerBI_Previews/2_Weather.png) |
+| ![Intro](05_Assets/PowerBI_Previews/1_Intro.jpeg) | ![Weather](05_Assets/PowerBI_Previews/2_Weather.jpeg) |
 
 | 3. Air Quality & Particulates | 4. Air Pollutants (Gases & Dust) |
 | :---: | :---: |
-| ![Air Quality](05_Assets/PowerBI_Previews/3_Air_Quality.png) | ![Air Pollutants](05_Assets/PowerBI_Previews/4_Air_Pollutants.png) |
+| ![Air Quality](05_Assets/PowerBI_Previews/3_Air_Quality.jpeg) | ![Air Pollutants](05_Assets/PowerBI_Previews/4_Air_Pollutants.jpeg) |
 
 | 5. Wind Condition Analysis | 6. Climate Change (2024 vs. 2025) |
 | :---: | :---: |
-| ![Wind Condition](05_Assets/PowerBI_Previews/5_Wind_Condition.png) | ![Climate Change](05_Assets/PowerBI_Previews/6_Climate_Change.png) |
+| ![Wind Condition](05_Assets/PowerBI_Previews/5_Wind_Condition.jpeg) | ![Climate Change](05_Assets/PowerBI_Previews/6_Climate_Change.jpeg) |
 
 | 7. Executive Summary & Recommendations | 8. WHO Annual Guideline Tooltip |
 | :---: | :---: |
-| ![Info](05_Assets/PowerBI_Previews/7_Info.png) | <img src="05_Assets/PowerBI_Previews/8_Tooltip.png" width="380"> |
+| ![Info](05_Assets/PowerBI_Previews/7_Info.jpeg) | <img src="05_Assets/PowerBI_Previews/8_Tooltip.jpeg" width="380"> |
+
+</details>
+
+## 🧩 Pipeline, Modeling & TMDL Visuals
+
+<details open>
+<summary><strong>Click to expand/collapse Pipeline, Star Schema & TMDL Visuals</strong></summary>
+<br>
+
+| Power Query: Grouped Rows | Core Star Schema |
+| :---: | :---: |
+| ![Power Query Group By](05_Assets/Pipeline/PowerQuery_GroupBy.jpg) | ![Star Schema](05_Assets/Pipeline/Model_StarSchema.jpeg) |
+
+| UI & Live Data Tables | Measures & Folders Hierarchy |
+| :---: | :---: |
+| ![UI & Live Data](05_Assets/Pipeline/Model_UI_Live.jpeg) | ![Measures Hierarchy](05_Assets/Pipeline/measures.jpeg) |
+
+| TMDL Definitions & Measures | |
+| :---: | :---: |
+| <img src="05_Assets/Pipeline/TMDL.jpeg" width="520"> | |
 
 </details>
 
@@ -123,4 +143,4 @@ flowchart LR
 - `03_Dashboards/Excel/04_AtmosX_Excel_Project.xlsm`: Macro-enabled Excel Executive Dashboard (4 interactive views).
 - `03_Dashboards/PowerBI/05_AtmosX_PowerBI_Dashboard.pbix`: Final interactive Power BI analytical dashboard (8 views + WHO tooltip).
 - `04_Presentation/`: Final project defense presentation slide deck.
-- `05_Assets/`: Logos (`Logos/`), Excel dashboard previews (`Excel_Previews/`), and Power BI report previews (`PowerBI_Previews/`).
+- `05_Assets/`: Logos (`Logos/`), Excel dashboard previews (`Excel_Previews/`), pipeline/model/TMDL visuals (`Pipeline/`), and Power BI report previews (`PowerBI_Previews/`).
