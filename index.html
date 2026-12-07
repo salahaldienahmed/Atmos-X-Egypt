@@ -36,6 +36,8 @@
     .g{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:.3s}
     .g:hover{border-color:var(--c);box-shadow:0 0 28px rgba(50,213,245,.18)}
     .gr{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    #tmg{grid-template-columns:repeat(5,1fr);gap:14px}
+    @media(max-width:960px){#tmg{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
     .g h3{margin-bottom:8px;color:var(--c);font-size:1.05rem}.g li{margin:0 0 6px 18px;color:#c3d5e6}.g p{color:#c3d5e6}
     .k{padding:18px}.k small{color:var(--mu)}.k .v{font-size:2rem;font-weight:800;color:var(--c)}.k .v i{font-size:.9rem;font-style:normal;color:var(--mu);margin-left:4px}.k em{display:block;font-style:normal;font-size:.8rem;color:var(--t)}
     .yy{margin-top:26px}.yr{display:grid;grid-template-columns:90px 1fr 70px;gap:12px;align-items:center;margin:10px 0;font-size:.85rem}
@@ -50,9 +52,9 @@
     .mp{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}@media(max-width:820px){.mp{grid-template-columns:1fr}}
     svg.eg{width:100%;height:auto}.eg path{fill:rgba(22,139,255,.08);stroke:var(--b);stroke-width:1.5}
     .pt{cursor:pointer}.pt circle.c{fill:var(--c);filter:drop-shadow(0 0 6px var(--c))}.pt circle.p{fill:none;stroke:var(--c);animation:pu 2s infinite;transform-box:fill-box;transform-origin:center}
-    .pt.on circle.c{fill:#fff}.pt text{fill:var(--mu);font-size:11px}.pt.on text{fill:#fff}
+    .pt.on circle.c{fill:#fff}.pt text{fill:var(--mu);font-size:11px;pointer-events:none}.pt.on text{fill:#fff;font-weight:700}
     @keyframes pu{from{r:5;opacity:1}to{r:18;opacity:0}}
-    .pb{margin:16px 0}.pb div{display:flex;justify-content:space-between;font-size:.9rem}.pb .bar{height:12px}.pb i{width:0;transition:width 1.2s}
+    .pb{margin:14px 0}.pb div{display:flex;justify-content:space-between;font-size:.88rem}.pb .bar{height:10px}.pb i{width:0;transition:width .7s ease}
     .tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
     .tb button{padding:10px 16px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--mu);transition:.25s}
     .tb button.on,.tb button:hover{color:#04101f;background:linear-gradient(90deg,var(--c),var(--t));border-color:var(--c)}
@@ -64,7 +66,7 @@
     .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
     .th{padding:10px;cursor:zoom-in;overflow:hidden}.th img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;transition:.5s}.th:hover img{transform:scale(1.06)}.th figcaption{padding:10px 4px 2px;font-size:.9rem;color:#c3d5e6}
     .dl{margin-top:24px}
-    .tm{text-align:center;display:flex;flex-direction:column;align-items:center}.av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:#04101f;background:linear-gradient(135deg,var(--c),var(--t))}.tm small{color:var(--c);display:block;margin:4px 0 8px;font-weight:600}.tm p{font-size:.82rem;color:var(--mu);line-height:1.5}
+    .tm{text-align:center;display:flex;flex-direction:column;align-items:center;padding:18px 14px}.av{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#04101f;background:linear-gradient(135deg,var(--c),var(--t))}.tm b{font-size:.95rem}.tm small{color:var(--c);display:block;margin:4px 0 8px;font-weight:600;font-size:.78rem}.tm p{font-size:.78rem;color:var(--mu);line-height:1.45}
     footer{position:relative;z-index:1;text-align:center;padding:34px;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
     #ct{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;gap:10px;align-items:center;padding:10px 16px;border-radius:40px;background:rgba(6,17,33,.88);backdrop-filter:blur(14px);border:1px solid var(--c);box-shadow:0 0 30px rgba(50,213,245,.3)}
     #ct button{background:none;border:1px solid var(--bd);color:var(--c);border-radius:50%;width:38px;height:38px;font-size:1.1rem}#ct button:hover{background:var(--c);color:#04101f}#ct span{font-size:.85rem;min-width:60px;text-align:center}
@@ -77,7 +79,7 @@
     .cb{background:#040d1a;border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-top:16px}
     .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#0a1a30;border-bottom:1px solid var(--bd)}
     .ch button{padding:5px 12px;border-radius:20px;border:1px solid var(--bd);background:none;color:var(--mu);font-size:.78rem}.ch button.on,.ch button:hover{color:#04101f;background:var(--c);border-color:var(--c)}
-    .ch a{margin-left:auto;font-size:.8rem}
+    .ch .cp{margin-left:auto}
     .cb pre{padding:14px 16px;max-height:380px;overflow:auto;font:12.5px/1.6 Consolas,"Courier New",monospace;color:#cfe3f5;tab-size:4}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
   </style>
@@ -95,10 +97,7 @@
       <a href="#powerbi">Power BI</a>
       <a href="#team">Team</a>
     </div>
-    <span style="display:flex;gap:8px">
-      <a class="btn o" href="https://github.com/salahaldienahmed/Atmos-X-Egypt" target="_blank" rel="noopener">GitHub</a>
-      <button class="btn" id="pb" onclick="togglePres()">▶ Present</button>
-    </span>
+    <button class="btn" id="pb" onclick="togglePres()">▶ Present</button>
   </nav>
 
   <header class="sec" id="hero">
@@ -133,7 +132,7 @@
 
   <section class="sec" id="map">
     <h2 class="rv">Interactive Egypt map</h2>
-    <p class="sub rv">A schematic map of the 9 governorates. Select a point to see its two-year average US AQI and PM10.</p>
+    <p class="sub rv">Hover over or tap any of the 9 governorates to compare its 2024 vs 2025 US AQI and PM10 levels.</p>
     <div class="mp rv">
       <div class="g"><svg class="eg" viewBox="0 0 460 380" id="sv"><path d="M18 25 L280 20 L312 85 L362 175 L440 330 L448 358 L18 358 Z"/></svg></div>
       <div class="g" id="pn"></div>
@@ -142,7 +141,7 @@
 
   <section class="sec" id="pipeline">
     <h2 class="rv">Interactive data pipeline</h2>
-    <p class="sub rv">From API extraction to the final dashboards, in six stages. Select an image to open it full screen.</p>
+    <p class="sub rv">From Python & SQL scripts to Power Query Group By, Star Schema modeling, and final dashboards.</p>
     <div class="tb rv" id="tb"></div>
     <div class="g rv" id="tc"></div>
   </section>
@@ -164,7 +163,7 @@
   <section class="sec" id="team">
     <h2 class="rv">The DATA NOVA team</h2>
     <p class="sub rv">DEPI Data Analysis Track, under the guidance of <b>Eng. Kareem Bakli</b>.</p>
-    <div class="gr g5" id="tmg"></div>
+    <div class="gr" id="tmg"></div>
   </section>
 
   <footer>Atmos-X · DATA NOVA Team · Source: Open-Meteo · Period 2024–2025 · Scope: 9 governorates</footer>
@@ -207,29 +206,63 @@
     $("#qa").innerHTML=Q.map(q=>`<div class="ac rv"><button>${q[0]}</button><div><p>${q[1]}</p></div></div>`).join("");
     $$(".ac button").forEach(b=>b.onclick=()=>{const a=b.parentNode,o=a.classList.contains("o");$$(".ac").forEach(x=>x.classList.remove("o"));if(!o)a.classList.add("o")});
 
-    /* Map */
-    const G=[["Matrouh","Coastal",49.74,22.45,97,27],["Alexandria","Coastal",62.73,30.09,190,40],["Beheira","Agricultural",66.10,30.39,214,66],["Dakahlia","Agricultural",66.91,30.44,252,40],["Sharqia","Agricultural",71.12,33.83,272,70],["Cairo","Industrial",78.32,41.75,250,98],["Giza","Industrial",78.32,41.75,226,112],["Red Sea","Coastal",66.26,41.70,345,215],["Aswan","Desert",134.81,202.91,305,335]];
+    /* Interactive Map: Hover + Click + 2024 vs 2025 AQI Comparison */
+    const G=[
+      ["Matrouh","Coastal",49.74,48.30,51.18,22.45,97,27],
+      ["Alexandria","Coastal",62.73,60.90,64.56,30.09,190,40],
+      ["Beheira","Agricultural",66.10,64.20,68.00,30.39,214,66],
+      ["Dakahlia","Agricultural",66.91,65.00,68.82,30.44,252,40],
+      ["Sharqia","Agricultural",71.12,69.10,73.14,33.83,272,70],
+      ["Cairo","Industrial",78.32,76.05,80.59,41.75,250,98],
+      ["Giza","Industrial",78.32,76.10,80.54,41.75,226,112],
+      ["Red Sea","Coastal",66.26,64.35,68.17,41.70,345,215],
+      ["Aswan","Desert",134.81,130.95,138.67,202.91,305,335]
+    ];
     const cat=a=>a<=50?"Good":a<=100?"Moderate":"Unhealthy for Sensitive Groups";
-    $("#sv").insertAdjacentHTML("beforeend",G.map((g,i)=>`<g class="pt" data-i="${i}" tabindex="0"><circle class="p" cx="${g[4]}" cy="${g[5]}" r="5"/><circle class="c" cx="${g[4]}" cy="${g[5]}" r="6"/><text x="${g[4]+10}" y="${g[5]+4}">${g[0]}</text></g>`).join(""));
+    $("#sv").insertAdjacentHTML("beforeend",G.map((g,i)=>`<g class="pt" data-i="${i}" tabindex="0"><circle class="p" cx="${g[6]}" cy="${g[7]}" r="5"/><circle class="c" cx="${g[6]}" cy="${g[7]}" r="6"/><text x="${g[6]+10}" y="${g[7]+4}">${g[0]}</text></g>`).join(""));
     function sel(i){
-      const g=G[i];$$(".pt").forEach((p,j)=>p.classList.toggle("on",j==i));
-      $("#pn").innerHTML=`<h3 style="color:var(--c);font-size:1.5rem">${g[0]}</h3><p style="color:var(--mu)">${g[1]} region</p>
-      <div class="pb"><div><span>US AQI · ${cat(g[2])}</span><b>${g[2]}</b></div><div class="bar"><i style="background:linear-gradient(90deg,var(--t),var(--c))"></i></div></div>
-      <div class="pb"><div><span>PM10 (WHO annual guideline: 15)</span><b>${g[3]} µg/m³</b></div><div class="bar"><i style="background:linear-gradient(90deg,var(--b),var(--c))"></i></div></div>
-      <p style="font-size:.85rem;color:var(--mu)">PM10 is ${(g[3]/15).toFixed(1)}× the WHO guideline. Values are 2024–2025 averages.</p>`;
-      const f=$$("#pn .bar i");f[0].offsetWidth;requestAnimationFrame(()=>{f[0].style.width=Math.min(g[2]/150*100,100)+"%";f[1].style.width=Math.min(g[3]/210*100,100)+"%"});
+      const g=G[i],diff=((g[4]-g[3])/g[3]*100).toFixed(1);
+      $$(".pt").forEach((p,j)=>p.classList.toggle("on",j==i));
+      $("#pn").innerHTML=`
+        <h3 style="color:var(--c);font-size:1.5rem">${g[0]}</h3>
+        <p style="color:var(--mu);margin-bottom:10px">${g[1]} region · ${cat(g[2])}</p>
+        <div class="pb">
+          <div><span>US AQI · 2024 vs 2025</span><b class="${diff>0?'up':'dn'}">${diff>0?'+':''}${diff}% YoY</b></div>
+          <div style="font-size:.8rem;color:var(--mu);margin-top:6px"><span>2024</span><b>${g[3].toFixed(2)}</b></div>
+          <div class="bar"><i style="background:var(--mu)"></i></div>
+          <div style="font-size:.8rem;color:var(--c);margin-top:4px"><span>2025</span><b>${g[4].toFixed(2)}</b></div>
+          <div class="bar"><i style="background:linear-gradient(90deg,var(--b),var(--c))"></i></div>
+        </div>
+        <div class="pb">
+          <div><span>PM10 (WHO annual guideline: 15)</span><b>${g[5]} µg/m³</b></div>
+          <div class="bar"><i style="background:linear-gradient(90deg,var(--t),var(--c))"></i></div>
+        </div>
+        <p style="font-size:.83rem;color:var(--mu)">2-Year Avg AQI: <b style="color:var(--tx)">${g[2]}</b> · PM10 is ${(g[5]/15).toFixed(1)}× the WHO guideline.</p>
+      `;
+      const f=$$("#pn .bar i");
+      f[0].offsetWidth;
+      requestAnimationFrame(()=>{
+        f[0].style.width=Math.min(g[3]/150*100,100)+"%";
+        f[1].style.width=Math.min(g[4]/150*100,100)+"%";
+        f[2].style.width=Math.min(g[5]/210*100,100)+"%";
+      });
     }
-    $$(".pt").forEach(p=>{p.onclick=()=>sel(+p.dataset.i);p.onkeydown=e=>e.key=="Enter"&&sel(+p.dataset.i)});sel(8);
+    $$(".pt").forEach(p=>{
+      const idx=+p.dataset.i;
+      p.onmouseenter=()=>sel(idx);
+      p.onclick=()=>sel(idx);
+      p.onkeydown=e=>e.key=="Enter"&&sel(idx);
+    });
+    sel(8);
 
-    /* Pipeline tabs + GitHub Raw Fallback */
-    const GH="https://github.com/salahaldienahmed/Atmos-X-Egypt/blob/main/";
+    /* Pipeline tabs + Silent Source Code Fetch (No External Links) */
     const RAW="https://raw.githubusercontent.com/salahaldienahmed/Atmos-X-Egypt/main/";
     const PY=["02_Scripts/Python/01_Data_Extraction_and_Export.py","02_Scripts/Python/02_Data_Cleaning.py"];
     const SQ=["02_Scripts/SQL/03_ETL_SQL_Pipeline.sql"];
-    const cbox=fs=>`<div class="cb"><div class="ch">${fs.map((f,i)=>`<button data-f="${f}"${i?"":' class="on"'}>${f.split("/").pop()}</button>`).join("")}<a target="_blank" rel="noopener">View on GitHub</a><button class="cp">Copy</button></div><pre>Loading…</pre></div>`;
+    const cbox=fs=>`<div class="cb"><div class="ch">${fs.map((f,i)=>`<button data-f="${f}"${i?"":' class="on"'}>${f.split("/").pop()}</button>`).join("")}<button class="cp">Copy</button></div><pre>Loading…</pre></div>`;
     const T=[
-      ["01 Python Extraction",`<h3>Automated extraction from Open-Meteo</h3><p><code>02_Scripts/Python/01_Data_Extraction_and_Export.py</code></p><ul><li>Pulls hourly weather, hourly air quality and daily data for all 9 governorates</li><li>Exports to <code>01_Data/01_Raw</code> as AirQuality_1/2, Weather_1/2 and Daily_1/2 CSV files</li><li>A second script, <code>02_Data_Cleaning.py</code>, handles cleaning and pre-processing</li></ul>${cbox(PY)}`],
-      ["02 SQL Server ETL",`<h3>Union, join and standardize</h3><p><code>02_Scripts/SQL/03_ETL_SQL_Pipeline.sql</code></p><ul><li>Combines the split raw files with <code>UNION ALL</code></li><li>Joins weather, air quality and daily data</li><li>Standardizes dates</li><li>Final output: <code>AtmosX_Egypt_Clean_Dataset.zip</code></li></ul>${cbox(SQ)}`],
+      ["01 Python Extraction",`<h3>Automated extraction & cleaning in Python</h3><p><code>02_Scripts/Python/</code></p><ul><li>Pulls hourly weather, hourly air quality and daily data for all 9 governorates</li><li>Exports to <code>01_Data/01_Raw</code> and cleans via <code>02_Data_Cleaning.py</code></li></ul>${cbox(PY)}`],
+      ["02 SQL Server ETL",`<h3>Union, join and standardize (T-SQL)</h3><p><code>02_Scripts/SQL/03_ETL_SQL_Pipeline.sql</code></p><ul><li>Combines split raw files with <code>UNION ALL</code> and joins weather, air quality and daily tables</li><li>Final output: <code>01_Data/02_Cleaned/AtmosX_Egypt_Clean_Dataset.zip</code></li></ul>${cbox(SQ)}`],
       ["03 Power Query (M)",`<h3>Pre-processing with Grouped Rows</h3><p>The <b>Grouped Rows</b> step aggregates hourly data into daily averages per governorate. Measures kept: Avg_PM10, Avg_PM2_5, Avg_CO, Avg_NO2 and Avg_O3.</p><div class="st"><span><b>100%</b>Valid</span><span><b>0%</b>Error</span><span><b>0%</b>Empty</span></div>${pimg(0)}`],
       ["04 Data Modeling & DAX",`<h3>Star schema plus UI and live tables</h3><div class="gr g3"><div><b style="color:var(--c)">Core Star Schema</b><div class="tg"><u>Fact_Weather</u><u>Dim_Date</u><u>Dim_Governorate</u><u>Dim_WeatherCode</u><u>Dim_AQI_Category</u></div>${pimg(1)}</div><div><b style="color:var(--c)">UI & Live Data</b><div class="tg"><u>Current_Weather</u><u>UI_AQI_Legend</u><u>UI_PM10_Legend</u><u>UI_PM25_Legend</u><u>UI_Pollutants</u></div>${pimg(2)}</div></div><p style="margin-top:12px">DAX measures cover year-over-year comparisons, WHO thresholds and environmental KPIs.</p>`],
       ["05 Excel",`<h3>Macro-enabled executive dashboard</h3><ul><li>4 interactive views: Overview, Air Quality, Weather & Climate, Governorates</li><li>Year and region-type slicers with a Reset Filters button</li></ul><p><a class="btn" href="#excel" style="margin-top:12px">Open the Excel gallery</a></p>`],
@@ -242,8 +275,8 @@
     $$(".cb").forEach(b=>{
       const bs=[...b.querySelectorAll("button[data-f]")],pre=b.querySelector("pre");
       const ld=f=>{
-        b.querySelector("a").href=GH+f;pre.textContent="Loading…";
-        fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch(RAW+f).then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>pre.textContent=t).catch(()=>pre.textContent="Could not load "+f+" in this view. Use the View on GitHub link.");
+        pre.textContent="Loading "+f+"…";
+        fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch(RAW+f).then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>pre.textContent=t).catch(()=>pre.textContent="Could not load "+f+" in this view.");
       };
       bs.forEach(x=>x.onclick=()=>{bs.forEach(y=>y.classList.remove("on"));x.classList.add("on");ld(x.dataset.f)});
       ld(bs[0].dataset.f);
@@ -251,7 +284,7 @@
     });
     addEventListener("scroll",()=>{const h=document.documentElement;$("#pg").style.width=scrollY/(h.scrollHeight-h.clientHeight)*100+"%"},{passive:true});
 
-    /* Team (5 members only — Eng. Kareem Bakli is in header above) */
+    /* Team (Single Row on Desktop) */
     const M=[
       ["Salah Al-Dien Ahmed","Team Leader & Junior Data Analyst","Project Management, Power Query, Data Modeling, Excel Dashboard & UI/UX"],
       ["Abdelrhman Mohamed Sharaf","Data Engineer","Python Data Collection, Pre-processing & SQL Server ETL (Joins & Unions)"],
