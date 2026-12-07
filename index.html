@@ -194,7 +194,6 @@
               <stop offset="100%" stop-color="#00C9A7" stop-opacity=".05"/>
             </linearGradient>
           </defs>
-          <!-- Realistic Egypt outline: Mediterranean coast, Nile Delta, Sinai Peninsula, Gulf of Suez & Red Sea coast, South & West borders -->
           <path class="eg-border" d="
             M 24 46
             Q 95 42 165 39
@@ -224,7 +223,6 @@
             L 24 357
             Z
           "/>
-          <!-- Subtle Nile River guide line -->
           <path class="eg-nile" d="
             M 326 326
             Q 318 285 304 242
@@ -241,7 +239,7 @@
 
   <section class="sec" id="pipeline">
     <h2 class="rv">Interactive data pipeline</h2>
-    <p class="sub rv">From Python & SQL scripts to Power Query Group By, Star Schema modeling, and final dashboards.</p>
+    <p class="sub rv">From Python & SQL scripts to Power Query Group By, Star Schema modeling, TMDL measures, and final dashboards.</p>
     <div class="tb rv" id="tb"></div>
     <div class="g rv" id="tc"></div>
   </section>
@@ -285,11 +283,33 @@
 
   <script>
     const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-    const X="05_Assets/Excel_Previews/",P="05_Assets/PowerBI_Previews/",L="05_Assets/Pipeline/";
+    const X="05_Assets/Excel_Previews/";
+    const P="05_Assets/PowerBI_Previews/";
+    const L="05_Assets/Pipeline/";
     const GAL={
-      xl:[[X+"1_Overview.jpg","1. Executive Overview"],[X+"2_Air_Quality.jpg","2. Air Quality Trends"],[X+"3_Weather_Climate.jpg","3. Weather & Climate"],[X+"4_Governorates.jpg","4. Governorates Comparison"]],
-      bi:[[P+"1_Intro.png","1. Intro & Live Overview"],[P+"2_Weather.png","2. Weather Analytics"],[P+"3_Air_Quality.png","3. Air Quality & Particulates"],[P+"4_Air_Pollutants.png","4. Air Pollutants (Gases & Dust)"],[P+"5_Wind_Condition.png","5. Wind Condition Analysis"],[P+"6_Climate_Change.png","6. Climate Change (2024 vs. 2025)"],[P+"7_Info.png","7. Executive Summary & Recommendations"],[P+"8_Tooltip.png","8. WHO Annual Guideline Tooltip"]],
-      pp:[[L+"PowerQuery_GroupBy.jpg","Power Query: Grouped Rows"],[L+"Model_StarSchema.jpeg","Core Star Schema"],[L+"Model_UI_Live.jpeg","UI & Live Data tables"]]
+      xl:[
+        [X+"1_Overview.jpg","1. Executive Overview"],
+        [X+"2_Air_Quality.jpg","2. Air Quality Trends"],
+        [X+"3_Weather_Climate.jpg","3. Weather & Climate"],
+        [X+"4_Governorates.jpg","4. Governorates Comparison"]
+      ],
+      bi:[
+        [P+"1_Intro.jpeg","1. Intro & Live Overview"],
+        [P+"2_Weather.jpeg","2. Weather Analytics"],
+        [P+"3_Air_Quality.jpeg","3. Air Quality & Particulates"],
+        [P+"4_Air_Pollutants.jpeg","4. Air Pollutants (Gases & Dust)"],
+        [P+"5_Wind_Condition.jpeg","5. Wind Condition Analysis"],
+        [P+"6_Climate_Change.jpeg","6. Climate Change (2024 vs. 2025)"],
+        [P+"7_Info.jpeg","7. Executive Summary & Recommendations"],
+        [P+"8_Tooltip.jpeg","8. WHO Annual Guideline Tooltip"]
+      ],
+      pp:[
+        [L+"PowerQuery_GroupBy.jpg","Power Query: Grouped Rows"],
+        [L+"Model_StarSchema.jpeg","Core Star Schema"],
+        [L+"Model_UI_Live.jpeg","UI & Live Data tables"],
+        [L+"measures.jpeg","Data Model & Measures Hierarchy"],
+        [L+"TMDL.jpeg","TMDL Script & Measures"]
+      ]
     };
     const pimg=i=>`<img class="pi" loading="lazy" data-g="pp" data-i="${i}" src="${GAL.pp[i][0]}" alt="${GAL.pp[i][1]}">`;
     const mk=(id,g)=>$(id).innerHTML=GAL[g].map((x,i)=>`<figure class="g th" data-g="${g}" data-i="${i}"><img loading="lazy" src="${x[0]}" alt="${x[1]}"><figcaption>${x[1]}</figcaption></figure>`).join("");
@@ -307,7 +327,6 @@
     $$(".ac button").forEach(b=>b.onclick=()=>{const a=b.parentNode,o=a.classList.contains("o");$$(".ac").forEach(x=>x.classList.remove("o"));if(!o)a.classList.add("o")});
 
     /* Interactive Map: AQI Only + Clean Non-Overlapping Labels Positioned Inside Egypt */
-    // [Name, Region, AvgAQI, AQI_2024, AQI_2025, x, y, dx, anchor]
     const G=[
       ["Matrouh","Coastal",49.74,48.30,51.18,95,68,12,"start"],
       ["Alexandria","Coastal",62.73,60.90,64.56,232,50,-12,"end"],
@@ -360,7 +379,7 @@
       ["01 Python Extraction",`<h3>Automated extraction & cleaning in Python</h3><p><code>02_Scripts/Python/</code></p><ul><li>Pulls hourly weather, hourly air quality and daily data for all 9 governorates</li><li>Exports to <code>01_Data/01_Raw</code> and cleans via <code>02_Data_Cleaning.py</code></li></ul>${cbox(PY)}`],
       ["02 SQL Server ETL",`<h3>Union, join and standardize (T-SQL)</h3><p><code>02_Scripts/SQL/03_ETL_SQL_Pipeline.sql</code></p><ul><li>Combines split raw files with <code>UNION ALL</code> and joins weather, air quality and daily tables</li><li>Final output: <code>01_Data/02_Cleaned/AtmosX_Egypt_Clean_Dataset.zip</code></li></ul>${cbox(SQ)}`],
       ["03 Power Query (M)",`<h3>Pre-processing with Grouped Rows</h3><p>The <b>Grouped Rows</b> step aggregates hourly data into daily averages per governorate. Measures kept: Avg_PM10, Avg_PM2_5, Avg_CO, Avg_NO2 and Avg_O3.</p><div class="st"><span><b>100%</b>Valid</span><span><b>0%</b>Error</span><span><b>0%</b>Empty</span></div>${pimg(0)}`],
-      ["04 Data Modeling & DAX",`<h3>Star schema plus UI and live tables</h3><div class="gr g3"><div><b style="color:var(--c)">Core Star Schema</b><div class="tg"><u>Fact_Weather</u><u>Dim_Date</u><u>Dim_Governorate</u><u>Dim_WeatherCode</u><u>Dim_AQI_Category</u></div>${pimg(1)}</div><div><b style="color:var(--c)">UI & Live Data</b><div class="tg"><u>Current_Weather</u><u>UI_AQI_Legend</u><u>UI_PM10_Legend</u><u>UI_PM25_Legend</u><u>UI_Pollutants</u></div>${pimg(2)}</div></div><p style="margin-top:12px">DAX measures cover year-over-year comparisons, WHO thresholds and environmental KPIs.</p>`],
+      ["04 Data Modeling, DAX & TMDL",`<h3>Star schema, UI tables, measures hierarchy & TMDL</h3><div class="gr g3"><div><b style="color:var(--c)">Core Star Schema</b><div class="tg"><u>Fact_Weather</u><u>Dim_Date</u><u>Dim_Governorate</u><u>Dim_WeatherCode</u><u>Dim_AQI_Category</u></div>${pimg(1)}</div><div><b style="color:var(--c)">UI & Live Data</b><div class="tg"><u>Current_Weather</u><u>UI_AQI_Legend</u><u>UI_PM10_Legend</u><u>UI_PM25_Legend</u><u>UI_Pollutants</u></div>${pimg(2)}</div></div><div class="gr g3" style="margin-top:14px"><div><b style="color:var(--c)">Measures Hierarchy</b>${pimg(3)}</div><div><b style="color:var(--c)">TMDL Definitions</b>${pimg(4)}</div></div><p style="margin-top:12px">DAX measures and TMDL definitions organize KPIs across folders (01- Air Quality through 08- Climate Change), YoY growth, and WHO thresholds.</p>`],
       ["05 Excel",`<h3>Macro-enabled executive dashboard</h3><ul><li>4 interactive views: Overview, Air Quality, Weather & Climate, Governorates</li><li>Year and region-type slicers with a Reset Filters button</li></ul><p><a class="btn" href="#excel" style="margin-top:12px">Open the Excel gallery</a></p>`],
       ["06 Power BI",`<h3>Interactive analytical suite</h3><ul><li>8 report pages plus a WHO guideline tooltip</li><li>Live Cairo weather card, YoY growth measures and AQI, PM2.5, PM10 and pollutant legends</li></ul><p><a class="btn" href="#powerbi" style="margin-top:12px">Open the Power BI gallery</a></p>`]
     ];
