@@ -105,7 +105,7 @@ flowchart LR
 6. **UI/UX Design & Dashboarding:** Designing customized Glassmorphism / Dark UI templates and building final interactive dashboards in Excel and Power BI.
 
 ## 👥 Team Members & Roles
-- **Abdelrhman Mohamed Sharaf (Data Engineer):** Data Collection via Python, Data Pre-processing, and Data Integration using SQL (Joins & Unions).
+- **Abdelrhman Mohamed Sharaf (Data Engineer):** Data Pre-processing, and Data Integration using SQL (Joins & Unions).
 - **Ahmed Ekramy Elnaggar (Business / Research Analyst):** Domain Research, Identifying Environmental Problems & Solutions, Business Requirements Gathering, and Documentation.
 - **Mohamed Osama Roshdy (BI Developer):** Data Collection via Python, DAX/TMDL Development, Data Visualization, and Power BI Dashboard Engineering.
 - **Mostafa Mohamed Gaber (Quality Assurance / Research Analyst):** Domain Research, Data Validation, KPI Identification, and Assisting in Problem-Solving Strategies.
