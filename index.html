@@ -177,3 +177,571 @@
     .lb button:hover { background: rgba(50, 213, 245, 0.25); }
     #lb-x { top: 20px; right: 24px; }
     #lb-p { left: 20px; top: 50%; transform: translateY(-50%); }
+    #lb-n { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    /* Reveal & True Presentation Mode */
+    .rev { opacity: 0; transform: translateY(28px); transition: .85s cubic-bezier(.2, .7, .2, 1); }
+    .rev.in { opacity: 1; transform: none; }
+    body.pres { font-size: 18px; }
+    body.pres nav .links { display: none; }
+    body.pres nav { background: transparent; border: 0; }
+    #pres-bar {
+      display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 90;
+      background: rgba(7, 20, 38, 0.92); backdrop-filter: blur(12px); border: 1px solid var(--c);
+      border-radius: 99px; padding: 8px 16px; align-items: center; gap: 14px;
+      font: 600 12px 'JetBrains Mono', monospace; color: var(--w); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    body.pres #pres-bar { display: flex; }
+    #pres-bar button { background: rgba(50,213,245,0.16); border: 1px solid var(--bd); color: var(--c); border-radius: 99px; padding: 4px 12px; cursor: pointer; font: 600 12px 'JetBrains Mono', monospace; }
+    #pres-bar button:hover { background: var(--c); color: #04101f; }
+
+    footer { text-align: center; padding: 44px 6vw; border-top: 1px solid var(--bd); color: var(--g); font-size: 14px; }
+    @media (max-width: 720px) { section { padding: 76px 5vw; } .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="pg"></div>
+  <div id="bg-img"></div>
+  <div id="bg-overlay"></div>
+  <canvas id="cv"></canvas>
+
+  <nav>
+    <a class="brand" href="#hero"><img src="05_Assets/Logos/Logo-Dark.png" alt="DATA NOVA"></a>
+    <div class="links" id="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#problem">Problem</a>
+      <a href="#objectives">Objectives</a>
+      <a href="#questions">Questions</a>
+      <a href="#map">Map</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#excel">Excel</a>
+      <a href="#powerbi">Power BI</a>
+      <a href="#findings">Findings</a>
+      <a href="#team">Team</a>
+    </div>
+    <button class="btn sm" id="pres-btn">Presentation</button>
+    <a class="btn p sm" href="https://github.com/salahaldienahmed/Atmos-X-Egypt" target="_blank">GitHub</a>
+  </nav>
+
+  <!-- 00 HERO -->
+  <section id="hero" class="slide">
+    <div class="hero-logos">
+      <img class="ax" src="05_Assets/Logos/Atmos-X_Dark.png" alt="Atmos-X">
+    </div>
+    <div class="h1 grad">ATMOS-X</div>
+    <div class="h2">DATA NOVA</div>
+    <div class="h3">Turning Environmental Data Into Health Insights.</div>
+    <p class="h4">An integrated environmental analytics project exploring air quality, weather patterns, and pollution indicators across nine Egyptian governorates (2024–2025).</p>
+    <div class="cta">
+      <a class="btn p" href="#overview">Explore the Project</a>
+      <a class="btn" href="#team">Meet the Team</a>
+    </div>
+  </section>
+
+  <!-- 01 OVERVIEW -->
+  <section id="overview" class="rev slide">
+    <span class="lab">01 — Overview</span>
+    <h2>Understanding Our Environment <span class="grad">Through Data</span></h2>
+    <p class="sub">Raw pollution and weather measurements are hard to read without analysis. ATMOS-X brings air quality, climate, and geography together across two years of hourly data.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic">🌫️</div>
+        <h3>Air Quality</h3>
+        <p>Pollutant levels from the Open-Meteo Air Quality API across 2024–2025.</p>
+        <div style="margin-top:10px">
+          <span class="pill">US AQI</span><span class="pill">PM2.5</span><span class="pill">PM10</span><span class="pill">CO</span><span class="pill">NO2</span><span class="pill">O3</span><span class="pill">SO2</span><span class="pill">Dust</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ic">🌡️</div>
+        <h3>Weather</h3>
+        <p>Hourly meteorology joined to each air-quality record by governorate and date.</p>
+        <div style="margin-top:10px">
+          <span class="pill">Temperature</span><span class="pill">Humidity</span><span class="pill">Wind & Gusts</span><span class="pill">Pressure</span><span class="pill">Cloud Cover</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ic">🫁</div>
+        <h3>Health Awareness</h3>
+        <p>Pollutant readings are benchmarked against WHO annual guideline thresholds (PM2.5, PM10, NO2, O3) and health-concern categories.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🗺️</div>
+        <h3>Geography</h3>
+        <p>Nine Egyptian governorates grouped into Industrial, Coastal, Agricultural, and Desert / Upper Egypt regions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEM -->
+  <section id="problem" class="rev slide">
+    <span class="lab">02 — The Problem</span>
+    <h2>The Challenge <span class="grad">Behind the Data</span></h2>
+    <p class="sub">Three obstacles stand between raw environmental telemetry and actionable decisions.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic">📊</div>
+        <h3>Raw data is hard to interpret</h3>
+        <p>AQI, PM2.5, PM10, CO, and NO2 are scientific measurements that are difficult for citizens and non-specialist decision-makers to translate into health risk.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🧩</div>
+        <h3>Fragmented information</h3>
+        <p>Pollution and meteorological data are rarely examined together. Studying temperature, wind speed, and pollutants requires an integrated ETL pipeline.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🖥️</div>
+        <h3>No unified interactive view</h3>
+        <p>A central environment is needed that combines environmental, climatic, geographic, and WHO health-related indicators in one executive suite.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 OBJECTIVES -->
+  <section id="objectives" class="rev slide">
+    <span class="lab">03 — Objectives</span>
+    <h2>From Measurements to <span class="grad">Meaningful Insights</span></h2>
+    <p class="sub">Core goals guiding our data engineering, modeling, and dashboard design.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Transform raw data into health insights</h3>
+        <p>Express pollution measurements, especially PM2.5 and PM10, against WHO guidelines and understandable health-concern tiers.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Understand weather & pollution dynamics</h3>
+        <p>Study how temperature, wind speed, and seasonal shifts relate to pollutant dispersion or accumulation across Egypt.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Support awareness & decisions</h3>
+        <p>Deliver interactive dark-mode Glassmorphism dashboards in Excel and Power BI to monitor air quality and highlight high-risk zones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 KEY QUESTIONS -->
+  <section id="questions" class="rev slide">
+    <span class="lab">04 — Key Questions</span>
+    <h2>Questions That <span class="grad">Drive Our Analysis</span></h2>
+    <p class="sub">Select a question to inspect its analytical focus and variables.</p>
+    <div id="faq">
+      <button class="q-btn on"><b>01</b> What are the AQI levels and major pollutant concentrations across Egyptian governorates?</button>
+      <div class="q-panel on">Evaluates 2-year averages of US AQI (overall 74.92), PM2.5 (19.59 µg/m³), PM10 (52.81 µg/m³), SO2, NO2, and O3 across all 9 governorates.</div>
+
+      <button class="q-btn"><b>02</b> How do pollutant levels compare against WHO Annual Guidelines?</button>
+      <div class="q-panel">Compares regional averages against WHO thresholds (PM2.5: 5 µg/m³, PM10: 15 µg/m³, NO2: 10 µg/m³, O3: 60 µg/m³) via custom Power BI tooltips and conditional formatting.</div>
+
+      <button class="q-btn"><b>03</b> How are wind speed and temperature associated with pollutant dispersion?</button>
+      <div class="q-panel">Analyzes wind speed (12.30 km/h avg), peak gusts (Red Sea: 35.02 km/h), and seasonal temperature shifts (Summer 30.7°C vs. Winter 16.2°C) against dust and gas accumulation.</div>
+
+      <button class="q-btn"><b>04</b> Which governorates record the highest pollution levels vs. cleanest air?</button>
+      <div class="q-panel">Identifies Aswan as the highest particulate/dust zone (Avg AQI: 134.81, PM10: 202.91), Cairo & Giza leading combustion gases (SO2 & NO2), and Matrouh as the cleanest (Avg AQI: 49.74).</div>
+
+      <button class="q-btn"><b>05</b> What Year-over-Year (2024 vs. 2025) climate and air-quality shifts occurred?</button>
+      <div class="q-panel">Tracks YoY changes: US AQI rose +5.9% (72.76 → 77.07), average wind speed dropped -13.26%, and average temperature dipped slightly by -0.97%.</div>
+    </div>
+  </section>
+
+  <!-- 05 INTERACTIVE MAP -->
+  <section id="map" class="rev slide">
+    <span class="lab">05 — Geographic Scope</span>
+    <h2>One Country. Multiple <span class="grad">Environmental Patterns.</span></h2>
+    <p class="sub">Select any of the nine governorates on the map to inspect its regional type and key environmental profile.</p>
+    <div class="split">
+      <div id="map-box">
+        <svg id="map-svg" viewBox="0 0 420 380">
+          <path d="M55,40 L185,52 L245,48 L290,52 L315,120 L285,180 L355,345 L70,345 Z" fill="rgba(22,139,255,0.08)" stroke="rgba(50,213,245,0.45)" stroke-width="1.5"/>
+          <g id="map-points"></g>
+        </svg>
+        <div style="font-size:11px;color:var(--g);margin-top:6px">Schematic scope map — click a glowing point to explore</div>
+      </div>
+      <div class="card" id="map-detail" style="display:flex;flex-direction:column;justify-content:center"></div>
+    </div>
+  </section>
+
+  <!-- 06 PIPELINE -->
+  <section id="pipeline" class="rev slide">
+    <span class="lab">06 — Data Journey</span>
+    <h2>From Raw Data to <span class="grad">Intelligent Insights</span></h2>
+    <p class="sub">Select any stage to inspect the workflow, code, Power Query Group By aggregation, and Data Modeling architecture.</p>
+    <div class="pipe" id="pipe-tabs">
+      <button class="st on" data-i="0"><small>01 · PYTHON</small>Data Collection</button>
+      <button class="st" data-i="1"><small>02 · SQL SERVER</small>Cleaning & Unions</button>
+      <button class="st" data-i="2"><small>03 · POWER QUERY (M)</small>Pre-processing & Group By</button>
+      <button class="st" data-i="3"><small>04 · DATA MODEL & DAX</small>Star Schema & UI Tables</button>
+      <button class="st" data-i="4"><small>05 · EXCEL</small>Executive Dashboard</button>
+      <button class="st" data-i="5"><small>06 · POWER BI</small>Interactive Suite</button>
+    </div>
+    <div class="card" id="pipe-body"></div>
+  </section>
+
+  <!-- 07 EXCEL DASHBOARD -->
+  <section id="excel" class="rev slide">
+    <div class="sec-head">
+      <div>
+        <span class="lab" style="color:var(--xl)">07 — Excel Executive Dashboard</span>
+        <h2>Excel <span class="grad">Executive Views</span> (4 Pages)</h2>
+      </div>
+      <a class="btn sm" style="border-color:var(--xl)" href="03_Dashboards/Excel/04_AtmosX_Excel_Project.xlsm" download>Download .XLSM</a>
+    </div>
+    <div class="grid-2">
+      <div class="shot-card xl">
+        <div class="shot-wrap" onclick="openLB('05_Assets/Excel_Previews/1_Overview.jpg','Excel 1/4 — Executive Overview')">
+          <img src="05_Assets/Excel_Previews/1_Overview.jpg" alt="Excel Overview" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>1. Executive Overview</h3><span>EXCEL</span></div>
+      </div>
+      <div class="shot-card xl">
+        <div class="shot-wrap" onclick="openLB('05_Assets/Excel_Previews/2_Air_Quality.jpg','Excel 2/4 — Air Quality Trends')">
+          <img src="05_Assets/Excel_Previews/2_Air_Quality.jpg" alt="Excel Air Quality" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>2. Air Quality Trends</h3><span>EXCEL</span></div>
+      </div>
+      <div class="shot-card xl">
+        <div class="shot-wrap" onclick="openLB('05_Assets/Excel_Previews/3_Weather_Climate.jpg','Excel 3/4 — Weather & Climate')">
+          <img src="05_Assets/Excel_Previews/3_Weather_Climate.jpg" alt="Excel Weather" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>3. Weather & Climate</h3><span>EXCEL</span></div>
+      </div>
+      <div class="shot-card xl">
+        <div class="shot-wrap" onclick="openLB('05_Assets/Excel_Previews/4_Governorates.jpg','Excel 4/4 — Governorates Comparison')">
+          <img src="05_Assets/Excel_Previews/4_Governorates.jpg" alt="Excel Governorates" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>4. Governorates Comparison</h3><span>EXCEL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 POWER BI DASHBOARD -->
+  <section id="powerbi" class="rev slide">
+    <div class="sec-head">
+      <div>
+        <span class="lab" style="color:var(--pb)">08 — Power BI Interactive Report</span>
+        <h2>Power BI <span class="grad">Analytical Suite</span> (8 Views)</h2>
+      </div>
+      <a class="btn sm" style="border-color:var(--pb)" href="03_Dashboards/PowerBI/05_AtmosX_PowerBI_Dashboard.pbix" download>Download .PBIX</a>
+    </div>
+    <div class="grid-2">
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/1_Intro.png','Power BI 1/8 — Intro & Live Overview')">
+          <img src="05_Assets/PowerBI_Previews/1_Intro.png" alt="Intro" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>1. Intro & Live Overview</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/2_Weather.png','Power BI 2/8 — Weather Analytics')">
+          <img src="05_Assets/PowerBI_Previews/2_Weather.png" alt="Weather" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>2. Weather Analytics</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/3_Air_Quality.png','Power BI 3/8 — Air Quality & Particulates')">
+          <img src="05_Assets/PowerBI_Previews/3_Air_Quality.png" alt="Air Quality" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>3. Air Quality & Particulates</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/4_Air_Pollutants.png','Power BI 4/8 — Air Pollutants (Gases & Dust)')">
+          <img src="05_Assets/PowerBI_Previews/4_Air_Pollutants.png" alt="Pollutants" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>4. Air Pollutants (Gases & Dust)</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/5_Wind_Condition.png','Power BI 5/8 — Wind Condition Analysis')">
+          <img src="05_Assets/PowerBI_Previews/5_Wind_Condition.png" alt="Wind" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>5. Wind Condition Analysis</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/6_Climate_Change.png','Power BI 6/8 — Climate Change (2024 vs. 2025)')">
+          <img src="05_Assets/PowerBI_Previews/6_Climate_Change.png" alt="Climate" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>6. Climate Change (2024 vs. 2025)</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/7_Info.png','Power BI 7/8 — Executive Summary & Recommendations')">
+          <img src="05_Assets/PowerBI_Previews/7_Info.png" alt="Summary" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>7. Executive Summary & Recommendations</h3><span>POWER BI</span></div>
+      </div>
+      <div class="shot-card pb">
+        <div class="shot-wrap" onclick="openLB('05_Assets/PowerBI_Previews/8_Tooltip.png','Power BI 8/8 — WHO Annual Guideline Tooltip')">
+          <img src="05_Assets/PowerBI_Previews/8_Tooltip.png" alt="WHO Tooltip" loading="lazy"><span class="zoom-pill">Zoom</span>
+        </div>
+        <div class="shot-meta"><h3>8. WHO Annual Guideline Tooltip</h3><span>TOOLTIP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FINDINGS -->
+  <section id="findings" class="rev slide">
+    <span class="lab">09 — Key Findings (2024–2025)</span>
+    <h2>Headline <span class="grad">Metrics & Takeaways</span></h2>
+    <div class="grid">
+      <div class="card"><div class="num">74.92</div><h3>Average US AQI</h3><p>Rose +5.9% YoY (72.76 → 77.07). Matrouh is cleanest at 49.74.</p></div>
+      <div class="card"><div class="num">23.68°C</div><h3>Temp & Humidity</h3><p>52.40% avg humidity; Summer 30.7°C vs. Winter 16.2°C (-0.97% YoY).</p></div>
+      <div class="card"><div class="num">134.81</div><h3>Aswan Dust Peak</h3><p>Highest particulate spikes with PM10 averaging 202.91 µg/m³.</p></div>
+      <div class="card"><div class="num">12.30</div><h3>Wind Speed (km/h)</h3><p>Peak gusts in Red Sea (35.02 km/h); wind dropped -13.26% YoY.</p></div>
+    </div>
+  </section>
+
+  <!-- 10 TEAM -->
+  <section id="team" class="rev slide">
+    <span class="lab">10 — DATA NOVA Team</span>
+    <h2>The People Behind <span class="grad">the Intelligence</span></h2>
+    <p class="sub">DEPI Data Analysis Track — Supervised by <strong>Eng. Kareem Bakli</strong>.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="pill">Team Leader & Junior Data Analyst</span>
+        <h3 style="margin-top:10px">Salah Al-Dien Ahmed</h3>
+        <p>Project Management, Workflow Verification, Power Query Preprocessing, Data Modeling, Excel Executive Dashboard, and UI/UX Design.</p>
+      </div>
+      <div class="card">
+        <span class="pill">Data Engineer</span>
+        <h3 style="margin-top:10px">Abdelrhman Mohamed Sharaf</h3>
+        <p>Automated Data Collection via Python, Data Preprocessing, and SQL Server ETL Integration (Joins & Unions).</p>
+      </div>
+      <div class="card">
+        <span class="pill">BI Developer</span>
+        <h3 style="margin-top:10px">Mohamed Osama Roshdy</h3>
+        <p>Python Data Collection, DAX / TMDL Engineering, Data Visualization, and Power BI Dashboard Development.</p>
+      </div>
+      <div class="card">
+        <span class="pill">Business / Research Analyst</span>
+        <h3 style="margin-top:10px">Ahmed Ekramy Elnaggar</h3>
+        <p>Domain Research, Environmental Problem & Solution Mapping, Business Requirements Gathering, and Documentation.</p>
+      </div>
+      <div class="card">
+        <span class="pill">QA / Research Analyst</span>
+        <h3 style="margin-top:10px">Mostafa Mohamed Gaber</h3>
+        <p>Domain Research, Data Validation, KPI Identification, and Environmental Strategy Support.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer><strong>ATMOS-X</strong> · Powered by <strong>DATA NOVA</strong> · DEPI Data Analysis Track</footer>
+
+  <!-- PRESENTATION CONTROLS -->
+  <div id="pres-bar">
+    <button onclick="goSlide(-1)">← Prev</button>
+    <span id="pres-cnt">1 / 11</span>
+    <button onclick="goSlide(1)">Next →</button>
+    <button onclick="togglePres()">Exit (Esc)</button>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" id="lb">
+    <button id="lb-x" onclick="closeLB()">&times;</button>
+    <button id="lb-p" onclick="stepLB(-1)">&#8249;</button>
+    <img id="lb-img" src="" alt="Preview" onclick="this.classList.toggle('z')">
+    <button id="lb-n" onclick="stepLB(1)">&#8250;</button>
+    <p id="lb-cap"></p>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const navLinks = [...document.querySelectorAll('#nav-links a')];
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      document.getElementById('pg').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+      let cur = 0;
+      slides.forEach((s, i) => { if (scrollY >= s.offsetTop - 220) cur = i; });
+      document.getElementById('pres-cnt').textContent = `${cur + 1} / ${slides.length}`;
+      const id = slides[cur]?.id;
+      navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.1 });
+    document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+
+    let curSlide = 0;
+    function togglePres() {
+      document.body.classList.toggle('pres');
+      document.getElementById('pres-btn').textContent = document.body.classList.contains('pres') ? 'Exit Pres' : 'Presentation';
+    }
+    function goSlide(dir) {
+      let idx = 0;
+      slides.forEach((s, i) => { if (scrollY >= s.offsetTop - 220) idx = i; });
+      curSlide = Math.max(0, Math.min(slides.length - 1, idx + dir));
+      slides[curSlide].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('pres-btn').onclick = togglePres;
+
+    document.querySelectorAll('.q-btn').forEach(btn => {
+      btn.onclick = () => {
+        const panel = btn.nextElementSibling;
+        const open = btn.classList.contains('on');
+        document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('on'));
+        document.querySelectorAll('.q-panel').forEach(p => p.classList.remove('on'));
+        if (!open) { btn.classList.add('on'); panel.classList.add('on'); }
+      };
+    });
+
+    const govs = [
+      { name: 'Matrouh', type: 'Coastal', x: 100, y: 58, aqi: 49.7, pm10: 32, note: 'Cleanest air quality in the 2-year benchmark (Avg US AQI: 49.74).' },
+      { name: 'Alexandria', type: 'Coastal', x: 162, y: 60, aqi: 61.2, pm10: 41, note: 'Coastal dispersion helps moderate particulate buildup despite urban activity.' },
+      { name: 'Beheira', type: 'Agricultural', x: 176, y: 74, aqi: 68.5, pm10: 48, note: 'Delta agricultural corridor with seasonal humidity and moderate AQI.' },
+      { name: 'Dakahlia', type: 'Agricultural', x: 204, y: 62, aqi: 70.1, pm10: 50, note: 'Agricultural Delta region showing seasonal air-quality fluctuations.' },
+      { name: 'Sharqia', type: 'Agricultural', x: 212, y: 84, aqi: 74.0, pm10: 55, note: 'Transition zone between Delta agriculture and Greater Cairo urban plume.' },
+      { name: 'Cairo', type: 'Urban / Industrial', x: 202, y: 106, aqi: 84.5, pm10: 66, note: 'Leads alongside Giza in combustion gases (SO2: 46.03, NO2: 31.39 µg/m³).' },
+      { name: 'Giza', type: 'Urban / Industrial', x: 186, y: 114, aqi: 83.2, pm10: 64, note: 'High urban traffic & industrial emissions driving elevated SO2 and NO2.' },
+      { name: 'Red Sea', type: 'Coastal / Desert', x: 272, y: 218, aqi: 64.8, pm10: 46, note: 'Peak wind gusts (35.02 km/h) and highest Ozone levels (104.5 µg/m³ in 2025).' },
+      { name: 'Aswan', type: 'Desert / Upper Egypt', x: 248, y: 316, aqi: 134.8, pm10: 202.9, note: 'Extreme desert dust & particulate spikes (Avg AQI: 134.81, PM10: 202.91).' }
+    ];
+    const mp = document.getElementById('map-points'), md = document.getElementById('map-detail');
+    function showGov(i) {
+      const g = govs[i];
+      document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('on', idx === i));
+      md.innerHTML = `
+        <span class="lab">${g.type}</span>
+        <h3 style="font-size:30px;margin-bottom:8px">${g.name}</h3>
+        <p style="margin-bottom:18px">${g.note}</p>
+        <div class="bar-row"><span>US AQI</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, g.aqi/1.5)}%"></div></div><em>${g.aqi}</em></div>
+        <div class="bar-row"><span>PM10 µg/m³</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, g.pm10/2.1)}%"></div></div><em>${g.pm10}</em></div>
+      `;
+    }
+    govs.forEach((g, i) => {
+      const grp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      grp.innerHTML = `<circle class="pr" cx="${g.x}" cy="${g.y}" r="5"/><circle class="dot" cx="${g.x}" cy="${g.y}" r="5.5"/><text class="map-lbl" x="${g.x + 9}" y="${g.y + 4}">${g.name}</text>`;
+      grp.onclick = () => showGov(i);
+      mp.appendChild(grp);
+    });
+    showGov(5);
+
+    const pipeStages = [
+      {
+        tag: 'PYTHON · EXTRACTION',
+        title: 'Automated API Data Collection',
+        desc: 'Requests hourly air-quality, weather, and daily sun records for 9 Egyptian governorates (2024–2025) from Open-Meteo APIs and exports structured CSVs.',
+        file: '02_Scripts/Python/01_Data_Extraction_and_Export.py',
+        code: `import requests\nimport pandas as pd\n\nAQ_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"\nWX_URL = "https://archive-api.open-meteo.com/v1/archive"\n# Automated loop across 9 Egyptian governorates (2024-2025)`
+      },
+      {
+        tag: 'SQL SERVER · T-SQL ETL',
+        title: 'Cleaning, Unions & Integration',
+        desc: 'Loads raw CSV batches into staging tables, unites 2024 & 2025 datasets using UNION ALL, and joins Air Quality, Weather, and Daily tables by governorate and timestamp.',
+        file: '02_Scripts/SQL/03_ETL_SQL_Pipeline.sql',
+        code: `SELECT date AS observation_time, pm10, pm2_5, carbon_monoxide,\n       nitrogen_oxide, ozone, us_aqi, dust, sulphur_dioxide, Governorate\nINTO All_Air_Quality_Data\nFROM (SELECT * FROM AirQuality_1 UNION ALL SELECT * FROM AirQuality_2) AS U;`
+      },
+      {
+        tag: 'POWER QUERY (M) · PRE-PROCESSING',
+        title: 'Group By Daily Aggregation (100% Valid)',
+        desc: 'The critical transformation step: aggregated hourly records into daily averages per governorate using the Grouped Rows step (Avg_PM10, Avg_PM2_5, Avg_CO, Avg_NO2, Avg_O3), achieving 100% Valid, 0% Error, and 0% Empty across Fact_Weather.',
+        imgs: [
+          ['05_Assets/Pipeline/PowerQuery_GroupBy.jpg', 'Power Query — Grouped Rows Daily Aggregation (100% Valid, 0% Error)']
+        ]
+      },
+      {
+        tag: 'DATA MODELING & DAX',
+        title: 'Core Star Schema & UI / Live Data Architecture',
+        desc: 'Engineered a clean 1:* Star Schema (Fact_Weather linked to Dim_Date, Dim_Governorate, Dim_WeatherCode, and Dim_AQI_Category) alongside dedicated UI & Live Data tables (Current_Weather, UI_AQI_Legend, UI_PM10_Legend, UI_PM25_Legend, UI_Pollutants).',
+        imgs: [
+          ['05_Assets/Pipeline/Model_StarSchema.jpeg', 'Data Model — Core Star Schema (Fact_Weather + 4 Dimensions)'],
+          ['05_Assets/Pipeline/Model_UI_Live.jpeg', 'Data Model — UI Legends & Current_Weather Live Table']
+        ]
+      },
+      {
+        tag: 'EXCEL · EXECUTIVE REPORTING',
+        title: 'Macro-Enabled Executive Dashboard',
+        desc: '4 interactive Glassmorphism views built with PivotTables, slicers, and VBA navigation covering Overview, Air Quality, Weather & Climate, and Governorates Comparison.',
+        imgs: [
+          ['05_Assets/Excel_Previews/1_Overview.jpg', 'Excel Executive Dashboard — Overview']
+        ]
+      },
+      {
+        tag: 'POWER BI · ANALYTICAL SUITE',
+        title: '8-View Interactive Power BI Report',
+        desc: 'Full analytical suite featuring live weather overview, particulate & gas breakdowns, wind analysis, 2024 vs. 2025 climate shifts, and custom WHO annual guideline tooltips.',
+        imgs: [
+          ['05_Assets/PowerBI_Previews/1_Intro.png', 'Power BI — Intro & Live Overview']
+        ]
+      }
+    ];
+    const pb = document.getElementById('pipe-body');
+    function renderPipe(i) {
+      const s = pipeStages[i];
+      let html = `<span class="lab">${s.tag}</span><h3>${s.title}</h3><p style="margin-top:6px">${s.desc}</p>`;
+      if (s.code) html += `<div class="code-box"><div class="code-head"><i></i><i></i><i></i><b>${s.file}</b></div><div class="code-body">${s.code}</div></div>`;
+      if (s.imgs) {
+        html += `<div class="pipe-imgs">` + s.imgs.map(im => `
+          <div class="shot-card">
+            <div class="shot-wrap" onclick="openLB('${im[0]}','${im[1]}')">
+              <img src="${im[0]}" alt="${im[1]}" loading="lazy"><span class="zoom-pill">Click to Zoom</span>
+            </div>
+            <div class="shot-meta"><h3>${im[1]}</h3><span>ZOOM</span></div>
+          </div>`).join('') + `</div>`;
+      }
+      pb.innerHTML = html;
+    }
+    document.querySelectorAll('#pipe-tabs .st').forEach((b, idx) => {
+      b.classList.toggle('on', idx === 0);
+      b.onclick = () => {
+        document.querySelectorAll('#pipe-tabs .st').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        renderPipe(+b.dataset.i);
+      };
+    });
+    renderPipe(0);
+
+    const gallery = [
+      ['05_Assets/Pipeline/PowerQuery_GroupBy.jpg', 'Power Query — Grouped Rows Daily Aggregation (100% Valid)'],
+      ['05_Assets/Pipeline/Model_StarSchema.jpeg', 'Data Model — Core Star Schema'],
+      ['05_Assets/Pipeline/Model_UI_Live.jpeg', 'Data Model — UI Legends & Live Data Tables'],
+      ['05_Assets/Excel_Previews/1_Overview.jpg', 'Excel 1/4 — Executive Overview'],
+      ['05_Assets/Excel_Previews/2_Air_Quality.jpg', 'Excel 2/4 — Air Quality Trends'],
+      ['05_Assets/Excel_Previews/3_Weather_Climate.jpg', 'Excel 3/4 — Weather & Climate'],
+      ['05_Assets/Excel_Previews/4_Governorates.jpg', 'Excel 4/4 — Governorates Comparison'],
+      ['05_Assets/PowerBI_Previews/1_Intro.png', 'Power BI 1/8 — Intro & Live Overview'],
+      ['05_Assets/PowerBI_Previews/2_Weather.png', 'Power BI 2/8 — Weather Analytics'],
+      ['05_Assets/PowerBI_Previews/3_Air_Quality.png', 'Power BI 3/8 — Air Quality & Particulates'],
+      ['05_Assets/PowerBI_Previews/4_Air_Pollutants.png', 'Power BI 4/8 — Air Pollutants (Gases & Dust)'],
+      ['05_Assets/PowerBI_Previews/5_Wind_Condition.png', 'Power BI 5/8 — Wind Condition Analysis'],
+      ['05_Assets/PowerBI_Previews/6_Climate_Change.png', 'Power BI 6/8 — Climate Change (2024 vs. 2025)'],
+      ['05_Assets/PowerBI_Previews/7_Info.png', 'Power BI 7/8 — Executive Summary & Recommendations'],
+      ['05_Assets/PowerBI_Previews/8_Tooltip.png', 'Power BI 8/8 — WHO Annual Guideline Tooltip']
+    ];
+    let lbIdx = 0;
+    const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+    function openLB(src, cap) {
+      lbIdx = gallery.findIndex(g => g[0] === src);
+      if (lbIdx < 0) lbIdx = 0;
+      lbImg.src = src; lbImg.classList.remove('z'); lbCap.textContent = cap;
+      lb.classList.add('on');
+    }
+    function closeLB() { lb.classList.remove('on'); }
+    function stepLB(d) {
+      lbIdx = (lbIdx + d + gallery.length) % gallery.length;
+      lbImg.src = gallery[lbIdx][0]; lbImg.classList.remove('z'); lbCap.textContent = gallery[lbIdx][1];
+    }
+    document.addEventListener('keydown', e => {
+      if (lb.classList.contains('on')) {
+        if (e.key === 'Escape') closeLB();
+        if (e.key === 'ArrowRight') stepLB(1);
+        if (e.key === 'ArrowLeft') stepLB(-1);
+        return;
+      }
+      if (document.body.classList.contains('pres')) {
+        if (e.key === 'Escape') togglePres();
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goSlide(1); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goSlide(-1); }
+      }
+    });
+
+    const c = document.getElementById('cv'), ctx = c.getContext('2d');
+    let W, H, pts = [];
+    function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+    for (let i = 0; i < 40; i++) pts.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3, r: Math.random()*1.8+.8 });
+    (function loop() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(50,213,245,0.32)'; ctx.fill();
+      });
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
