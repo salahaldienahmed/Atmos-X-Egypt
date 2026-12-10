@@ -1,151 +1,447 @@
-<div align="center">
-  <!-- لوجو Atmos-X الأساسي بحجم كبير وبارز -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="05_Assets/Logos/Atmos-X_Dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="05_Assets/Logos/Atmos-X_Dark.png">
-    <img alt="Atmos-X Logo" src="05_Assets/Logos/Atmos-X_Dark.png" width="380">
-  </picture>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atmos-X | Egyptian Governorates Air Quality & Weather Analytics</title>
+  <meta name="description" content="Atmos-X by DATA NOVA: air quality and weather analytics across 9 Egyptian governorates, 2024–2025. Python, SQL Server, Power Query, Excel and Power BI.">
+  <style>
+    :root{--n1:#061121;--n2:#0B1D33;--c:#32D5F5;--b:#168BFF;--t:#00C9A7;--tx:#e6f1fb;--mu:#8fa8c0;--bd:rgba(50,213,245,.2)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--n1);color:var(--tx);line-height:1.65;overflow-x:hidden}
 
-  <!-- كلمة Powered by بحجم صغير ومسافة رأسية ضيقة -->
-  <p style="margin: 12px 0 6px 0;"><font size="2" color="gray"><i>Powered by</i></font></p>
+    /* Power BI Mountain Day-Night Animation Background (Subtle Transparency) */
+    #mt-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;opacity:.32}
+    #mt-bg svg{width:100%;height:100%;display:block}
+    #mt-shade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,17,33,.55) 0%,rgba(6,17,33,.78) 60%,rgba(6,17,33,.92) 100%)}
+    .mt-blue{animation:mt-blue 60s ease-in-out infinite}@keyframes mt-blue{0%{opacity:.5}5%{opacity:.3}11.67%{opacity:0}75%{opacity:0}79.17%{opacity:.8}83.33%{opacity:.7}90%{opacity:.1}95%{opacity:.3}100%{opacity:.5}}
+    .mt-day{animation:mt-day 60s ease-in-out infinite}@keyframes mt-day{0%{opacity:0}13.33%{opacity:0}26.67%{opacity:1}53.33%{opacity:1}66.67%{opacity:.5}73.33%{opacity:0}100%{opacity:0}}
+    .mt-stars{animation:mt-stars 60s ease-in-out infinite}@keyframes mt-stars{0%{opacity:.45}5%{opacity:.1}10%{opacity:0}78.33%{opacity:0}85%{opacity:.7}90%{opacity:1}95%{opacity:.8}100%{opacity:.45}}
+    .mt-moonvis{animation:mt-moonvis 60s ease-in-out infinite}@keyframes mt-moonvis{0%{opacity:0}80%{opacity:0}85%{opacity:.5}88.33%{opacity:1}95%{opacity:1}100%{opacity:0}}
+    .mt-bw{animation:mt-bw 60s ease-in-out infinite}@keyframes mt-bw{0%{opacity:0}6.67%{opacity:.9}10%{opacity:1}25%{opacity:.3}41.67%{opacity:0}66.67%{opacity:.7}73.33%{opacity:1}85%{opacity:0}100%{opacity:0}}
+    .mt-bd{animation:mt-bd 60s ease-in-out infinite}@keyframes mt-bd{0%{opacity:0}16.67%{opacity:.3}41.67%{opacity:1}66.67%{opacity:.3}73.33%{opacity:0}100%{opacity:0}}
+    .mt-sunx{animation:mt-sunx 60s linear infinite}.mt-suny{animation:mt-suny 60s linear infinite}
+    @keyframes mt-sunx{0%,1.67%{transform:translate(380px,0)}84.17%,100%{transform:translate(1720px,0)}}
+    @keyframes mt-suny{0%,1.67%{transform:translate(0,860px)}41.67%{transform:translate(0,250px)}84.17%,100%{transform:translate(0,860px)}}
+    .mt-moonpos{animation:mt-moonpos 60s ease-in-out infinite}@keyframes mt-moonpos{0%,73.33%{transform:translate(1560px,830px)}100%{transform:translate(1010px,235px)}}
 
-  <!-- لوجو DATA NOVA بحجم متوسط وواضح كختم فرعي -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="05_Assets/Logos/Logo-Dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="05_Assets/Logos/Logo-Light.png">
-    <img alt="DATA NOVA Logo" src="05_Assets/Logos/Logo-Dark.png" width="140">
-  </picture>
-</div>
+    #cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+    nav,.sec{position:relative;z-index:1}
+    a{color:var(--c);text-decoration:none}
+    nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 5%;background:rgba(6,17,33,.76);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+    .br{font-weight:900;letter-spacing:.12em;background:linear-gradient(90deg,var(--c),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center}
+    nav .br img{height:26px;vertical-align:middle;margin-right:8px}
+    .lk{display:flex;gap:18px;font-size:.88rem;flex-wrap:wrap}.lk a{color:var(--mu);transition:.2s}.lk a:hover{color:var(--c)}
+    button{font:inherit;cursor:pointer}
+    .btn{display:inline-block;padding:12px 26px;border-radius:40px;border:1px solid var(--c);background:linear-gradient(90deg,var(--b),var(--t));color:#04101f;font-weight:700;transition:.3s}
+    .btn:hover{box-shadow:0 0 30px rgba(50,213,245,.55);transform:translateY(-2px)}
+    .btn.o{background:transparent;color:var(--c)}
+    nav .btn{padding:7px 18px;font-size:.85rem}
+    .sec{padding:100px 6% 70px;max-width:1280px;margin:auto}
+    h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:8px;letter-spacing:-.01em}
+    .sub{color:var(--mu);max-width:70ch;margin-bottom:30px}
+    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+    .wm{font-weight:900;letter-spacing:.08em;font-size:clamp(3.2rem,12vw,8.5rem);line-height:1;background:linear-gradient(90deg,var(--c),var(--b),var(--t),var(--c));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fl 7s linear infinite,gl 3.5s ease-in-out infinite}
+    @keyframes fl{to{background-position:300% 0}}
+    @keyframes gl{0%,100%{filter:drop-shadow(0 0 14px rgba(50,213,245,.35))}50%{filter:drop-shadow(0 0 42px rgba(22,139,255,.75))}}
+    .pw{letter-spacing:.35em;color:var(--mu);font-size:.85rem;margin:14px 0 26px}.pw b{color:var(--c)}
+    .tag{font-size:clamp(1.1rem,2.4vw,1.6rem);max-width:30ch;margin-bottom:12px}
+    .meta{color:var(--mu);font-size:.9rem;margin-bottom:32px}
+    .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .g{background:rgba(11,29,51,.55);border:1px solid var(--bd);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:.3s}
+    .g:hover{border-color:var(--c);box-shadow:0 0 28px rgba(50,213,245,.18)}
+    .gr{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    #tmg{grid-template-columns:repeat(5,1fr);gap:14px}
+    @media(max-width:960px){#tmg{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+    .g h3{margin-bottom:8px;color:var(--c);font-size:1.05rem}.g li{margin:0 0 6px 18px;color:#c3d5e6}.g p{color:#c3d5e6}
+    .k{padding:18px}.k small{color:var(--mu)}.k .v{font-size:2rem;font-weight:800;color:var(--c)}.k .v i{font-size:.9rem;font-style:normal;color:var(--mu);margin-left:4px}.k em{display:block;font-style:normal;font-size:.8rem;color:var(--t)}
+    .yy{margin-top:26px}.yr{display:grid;grid-template-columns:90px 1fr 70px;gap:12px;align-items:center;margin:10px 0;font-size:.85rem}
+    .bar{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0}.bar i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+    .in .bar i{width:var(--w)}.a4 i{background:var(--mu)}.a5 i{background:linear-gradient(90deg,var(--b),var(--c))}
+    .up{color:#ff8a6b}.dn{color:var(--t)}
+    .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+    .ac{border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(11,29,51,.5)}
+    .ac button{width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:18px 22px;font-size:1.02rem;display:flex;justify-content:space-between;gap:12px}
+    .ac button:hover,.ac.o button{color:var(--c)}.ac button::after{content:"+";font-size:1.4rem;transition:.3s}.ac.o button::after{transform:rotate(45deg)}
+    .ac div{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 22px;color:#c3d5e6}.ac.o div{max-height:260px;padding:0 22px 20px}
+    .mp{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}@media(max-width:820px){.mp{grid-template-columns:1fr}}
+    svg.eg{width:100%;height:auto;display:block}
+    .eg path.eg-border{fill:url(#egGrad);stroke:var(--c);stroke-width:1.75;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(50,213,245,.14))}
+    .eg path.eg-nile{fill:none;stroke:rgba(50,213,245,.28);stroke-width:1.2;stroke-dasharray:3 3;stroke-linecap:round}
+    .pt{cursor:pointer}.pt circle.c{fill:var(--c);filter:drop-shadow(0 0 6px var(--c));transition:r .2s,fill .2s}.pt circle.p{fill:none;stroke:var(--c);animation:pu 2s infinite;transform-box:fill-box;transform-origin:center}
+    .pt.on circle.c{fill:#fff;r:7}.pt text{fill:var(--mu);font-size:11.5px;pointer-events:none;font-weight:500;transition:fill .2s}.pt.on text{fill:#fff;font-weight:700}
+    @keyframes pu{from{r:5;opacity:1}to{r:18;opacity:0}}
+    .pb{margin:16px 0}.pb div{display:flex;justify-content:space-between;font-size:.9rem}.pb .bar{height:11px}.pb i{width:0;transition:width .7s ease}
+    .tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .tb button{padding:10px 16px;border-radius:12px;border:1px solid var(--bd);background:rgba(11,29,51,.5);color:var(--mu);transition:.25s}
+    .tb button.on,.tb button:hover{color:#04101f;background:linear-gradient(90deg,var(--c),var(--t));border-color:var(--c)}
+    .tp{display:none;animation:fi .5s}.tp.on{display:block}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+    code{background:rgba(50,213,245,.1);padding:2px 8px;border-radius:6px;color:var(--c);font-size:.85rem;word-break:break-all}
+    .st{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.st b{display:block;font-size:1.5rem;color:var(--t)}.st span{flex:1;min-width:120px;padding:12px;border-radius:12px;border:1px solid var(--t);text-align:center;font-size:.8rem;color:var(--mu)}
+    .pi{width:100%;max-height:360px;object-fit:contain;background:rgba(4,13,26,.55);border-radius:12px;border:1px solid var(--bd);margin-top:14px;cursor:zoom-in;transition:.3s}.pi:hover{box-shadow:0 0 26px rgba(50,213,245,.3)}
+    .tg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tg u{text-decoration:none;font-size:.82rem;padding:4px 12px;border-radius:20px;background:rgba(0,201,167,.12);border:1px solid var(--t);color:var(--t)}
+    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+    .th{padding:10px;cursor:zoom-in;overflow:hidden}.th img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;transition:.5s}.th:hover img{transform:scale(1.06)}.th figcaption{padding:10px 4px 2px;font-size:.9rem;color:#c3d5e6}
+    .dl{margin-top:24px}
 
-<br>
+    /* Aligned Team Cards */
+    .tm{text-align:center;display:flex;flex-direction:column;align-items:center;padding:20px 14px}
+    .av{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#04101f;background:linear-gradient(135deg,var(--c),var(--t));flex:none}
+    .tm b{font-size:.95rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+    .tm small{color:var(--c);font-weight:600;font-size:.78rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;margin:4px 0 8px}
+    .tm p{font-size:.78rem;color:var(--mu);line-height:1.45}
 
-# Atmos-X: Egyptian Governorates Air Quality & Weather Analytics
+    footer{position:relative;z-index:1;text-align:center;padding:34px;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
+    #ct{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;gap:10px;align-items:center;padding:10px 16px;border-radius:40px;background:rgba(6,17,33,.88);backdrop-filter:blur(14px);border:1px solid var(--c);box-shadow:0 0 30px rgba(50,213,245,.3)}
+    #ct button{background:none;border:1px solid var(--bd);color:var(--c);border-radius:50%;width:38px;height:38px;font-size:1.1rem}#ct button:hover{background:var(--c);color:#04101f}#ct span{font-size:.85rem;min-width:60px;text-align:center}
+    .pres #ct{display:flex}.pres .lk{display:none}.pres .sec{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+    #lb{position:fixed;inset:0;z-index:100;background:rgba(3,8,18,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}#lb.on{display:flex}
+    #sg{width:92vw;height:80vh;overflow:auto;display:flex}#sg img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in;transition:.3s}#lb.z #sg img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+    .lb1{position:absolute;top:16px;right:20px;font-size:1.5rem}.lb1,.ar{background:rgba(255,255,255,.08);border:1px solid var(--bd);color:#fff;border-radius:50%;width:46px;height:46px}.ar{position:absolute;top:50%;font-size:1.8rem;z-index:2}.ar.l{left:14px}.ar.r{right:14px}
+    .lbf{display:flex;gap:14px;align-items:center;color:var(--mu)}.lbf button{padding:6px 16px;border-radius:20px;background:none;border:1px solid var(--c);color:var(--c)}
+    #pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;background:linear-gradient(90deg,var(--b),var(--c),var(--t))}
+    .cb{background:#040d1a;border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-top:16px}
+    .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#0a1a30;border-bottom:1px solid var(--bd)}
+    .ch button{padding:5px 12px;border-radius:20px;border:1px solid var(--bd);background:none;color:var(--mu);font-size:.78rem}.ch button.on,.ch button:hover{color:#04101f;background:var(--c);border-color:var(--c)}
+    .ch .cp{margin-left:auto}
+    .cb pre{padding:14px 16px;max-height:380px;overflow:auto;font:12.5px/1.6 Consolas,"Courier New",monospace;color:#cfe3f5;tab-size:4}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <!-- Animated Power BI Mountain Background -->
+  <div id="mt-bg" aria-hidden="true">
+    <svg viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040a"/><stop offset=".6" stop-color="#09122a"/><stop offset="1" stop-color="#101b38"/></linearGradient>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1328"/><stop offset=".55" stop-color="#22385f"/><stop offset="1" stop-color="#8d8fa2"/></linearGradient>
+        <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6db4"/><stop offset=".55" stop-color="#5b97d0"/><stop offset="1" stop-color="#d8e6ec"/></linearGradient>
+        <radialGradient id="gBloomW"><stop offset="0" stop-color="#ffc478" stop-opacity=".95"/><stop offset=".2" stop-color="#ff8c46" stop-opacity=".3"/><stop offset="1" stop-color="#dc5a3c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gBloomD"><stop offset="0" stop-color="#fffcf0"/><stop offset=".15" stop-color="#fff0cd" stop-opacity=".35"/><stop offset="1" stop-color="#ebf0ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gMoonHalo"><stop offset="0" stop-color="#c3d4ff" stop-opacity=".35"/><stop offset="1" stop-color="#a5bbf0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2c47"/><stop offset="1" stop-color="#061121"/></linearGradient>
+      </defs>
+      <rect width="1920" height="1280" fill="url(#gNight)"/>
+      <rect class="mt-blue" width="1920" height="1280" fill="url(#gBlue)" opacity=".8"/>
+      <rect class="mt-day" width="1920" height="1280" fill="url(#gDay)" opacity="0"/>
+      <g class="mt-stars" fill="#eef3ff">
+        <circle cx="345" cy="175" r="1.4"/><circle cx="1206" cy="181" r="1.2"/><circle cx="1429" cy="60" r="1.8"/><circle cx="829" cy="217" r="1.2"/><circle cx="1716" cy="80" r="1.6"/><circle cx="511" cy="90" r="1.2"/><circle cx="1004" cy="120" r="1.5"/><circle cx="1528" cy="310" r="1.7"/><circle cx="643" cy="159" r="1.5"/>
+      </g>
+      <g class="mt-moonpos"><g class="mt-moonvis"><circle r="140" fill="url(#gMoonHalo)"/><circle r="24" fill="#f6f3e8"/></g></g>
+      <g class="mt-sunx" style="mix-blend-mode:screen"><g class="mt-suny"><circle class="mt-bw" r="560" fill="url(#gBloomW)"/><circle class="mt-bd" r="420" fill="url(#gBloomD)"/><circle r="32" fill="#fffdf6"/></g></g>
+      <!-- Exact Mountain Ridge from Power BI Intro -->
+      <path d="M0,788L44,789L84,784L132,788L148,780L212,776L316,767L436,765L488,760L560,761L628,761L664,747L764,743L816,742L864,725L892,709L932,716L964,694L1024,699L1072,664L1120,652L1208,643L1256,635L1300,625L1360,643L1404,652L1428,680L1464,703L1536,721L1576,707L1684,689L1736,701L1760,690L1824,689L1920,672L1920,1280L0,1280Z" fill="url(#gMtn)"/>
+    </svg>
+  </div>
+  <div id="mt-shade" aria-hidden="true"></div>
+  <canvas id="cv"></canvas><div id="pg"></div>
 
-## Project Name
-**Atmos-X** *(Powered by DATA NOVA Team — DEPI Data Analysis Track)*
+  <nav>
+    <a class="br" href="#hero"><img src="05_Assets/Logos/Logo-Dark.png" alt="DATA NOVA">ATMOS-X</a>
+    <div class="lk">
+      <a href="#about">Overview</a>
+      <a href="#questions">Questions</a>
+      <a href="#map">Map</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#excel">Excel</a>
+      <a href="#powerbi">Power BI</a>
+      <a href="#team">Team</a>
+    </div>
+    <button class="btn" id="pb" onclick="togglePres()">▶ Present</button>
+  </nav>
 
-## Project Idea
-An end-to-end data analytics project aimed at monitoring, evaluating, and comparing air quality, weather conditions, and year-over-year climate shifts across **9 Egyptian governorates** (**2024–2025**) covering **Industrial**, **Coastal**, **Agricultural**, and **Desert** regions. The project transforms raw **Open-Meteo API** data into actionable environmental insights through interactive, dark-themed Glassmorphism dashboards in **Excel** and **Power BI**.
+  <header class="sec" id="hero">
+    <h1 class="wm">ATMOS-X</h1>
+    <div class="pw">Powered by <b>DATA NOVA</b></div>
+    <p class="tag">Turning Environmental Data Into Health Insights</p>
+    <p class="meta">Egyptian Governorates Air Quality & Weather Analytics · 2024–2025 · DEPI Data Analysis Track</p>
+    <div class="cta">
+      <a class="btn" href="#excel">Explore Dashboards</a>
+      <a class="btn o" href="#pipeline">See the Pipeline</a>
+      <button class="btn o" onclick="togglePres()">Start Presentation</button>
+    </div>
+  </header>
 
-## 🔄 End-to-End Architecture & Pipeline
+  <section class="sec" id="about">
+    <h2 class="rv">Overview, problem and objectives</h2>
+    <p class="sub rv">An end-to-end analytics project that turns raw Open-Meteo API data into dashboards for 9 Egyptian governorates across Industrial, Coastal, Agricultural and Desert regions.</p>
+    <div class="gr g3">
+      <div class="g rv"><h3>Overview</h3><p>Hourly and daily weather and air quality for Matrouh, Alexandria, Beheira, Dakahlia, Sharqia, Cairo, Giza, Red Sea and Aswan, from 2024 to 2025. Delivered as an Excel executive dashboard and an 8-view Power BI suite.</p></div>
+      <div class="g rv"><h3>The problem</h3><p>Air quality, weather and climate data for Egypt sit in separate hourly files. Decision-makers have no single, comparable view of which governorates face particulate, gas or ozone pressure, or of how conditions changed year over year.</p></div>
+      <div class="g rv"><h3>Objectives</h3><ul><li>Monitor and compare air quality across governorates</li><li>Compare weather and wind conditions</li><li>Measure 2024 vs 2025 climate shifts</li><li>Benchmark pollutants against WHO guidelines</li></ul></div>
+    </div>
+    <div class="gr g5" id="kp" style="margin-top:26px"></div>
+    <div class="g yy rv" id="yy"><h3>2024 vs 2025 change</h3><p style="font-size:.85rem;color:var(--mu)">Grey = 2024, blue = 2025. Each pair is scaled to its own larger value.</p></div>
+  </section>
 
-```mermaid
-flowchart LR
-    A([Python API\nExtraction]) --> B[(Python Cleaning, EDA &\nSQL ETL Pipeline)]
-    B --> C{{Power Query\nM-Code}}
-    C --> D[(Star Schema\nModeling & DAX/TMDL)]
-    D --> E([Excel Executive\nDashboard])
-    D --> F([Power BI Interactive\nDashboard])
-```
+  <section class="sec" id="questions">
+    <h2 class="rv">Key analytical questions</h2>
+    <p class="sub rv">Five questions that drive the dashboards, with answers from the 2024–2025 data.</p>
+    <div id="qa"></div>
+  </section>
 
-## 🛠️ Tools & Technologies Used
-<div align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL" />
-  <img src="https://img.shields.io/badge/Microsoft_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel" />
-  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" />
-</div>
+  <section class="sec" id="map">
+    <h2 class="rv">Interactive Egypt map</h2>
+    <p class="sub rv">Hover over or tap any of the 9 governorates to compare its 2024 vs 2025 US AQI levels.</p>
+    <div class="mp rv">
+      <div class="g">
+        <svg class="eg" viewBox="0 0 460 380" id="sv">
+          <defs>
+            <linearGradient id="egGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#168BFF" stop-opacity=".18"/>
+              <stop offset="55%" stop-color="#32D5F5" stop-opacity=".08"/>
+              <stop offset="100%" stop-color="#00C9A7" stop-opacity=".05"/>
+            </linearGradient>
+          </defs>
+          <path class="eg-border" d="
+            M 24 46
+            Q 95 42 165 39
+            Q 212 36 248 39
+            Q 268 41 282 46
+            L 296 36
+            L 312 24
+            L 326 20
+            L 335 32
+            L 348 48
+            L 364 66
+            L 368 82
+            L 350 93
+            L 334 97
+            L 322 86
+            L 312 72
+            L 304 84
+            L 316 108
+            L 342 148
+            L 370 195
+            L 398 245
+            L 422 292
+            L 436 332
+            L 440 356
+            L 390 357
+            L 320 357
+            L 24 357
+            Z
+          "/>
+          <path class="eg-nile" d="
+            M 326 326
+            Q 318 285 304 242
+            Q 288 195 274 150
+            Q 264 115 256 78
+            L 238 48
+            M 256 78 L 278 48
+          "/>
+        </svg>
+      </div>
+      <div class="g" id="pn" style="display:flex;flex-direction:column;justify-content:center"></div>
+    </div>
+  </section>
 
-## 📊 KPIs & Key Findings (2024–2025)
+  <section class="sec" id="pipeline">
+    <h2 class="rv">Interactive data pipeline</h2>
+    <p class="sub rv">From Python & SQL scripts to Power Query Group By, Star Schema modeling, TMDL measures, and final dashboards.</p>
+    <div class="tb rv" id="tb"></div>
+    <div class="g rv" id="tc"></div>
+  </section>
 
-| KPI / Metric | 2-Year Average | Key Insight |
-| :--- | :---: | :--- |
-| **Average US AQI (0–500)** | **74.92** | Rose **+5.9%** YoY (`72.76` in 2024 → `77.07` in 2025); **Matrouh** is cleanest (`49.74`) |
-| **Average Temperature & Humidity** | **23.68 °C \| 52.40%** | Summer avg `30.7°C`, Winter avg `16.2°C`; slight temp dip (`-0.97%` YoY) |
-| **Particulate Matter (PM2.5 & PM10)** | **19.59 \| 52.81 µg/m³** | **Aswan** recorded extreme dust/particulate spikes (Avg AQI: `134.81`, PM10: `202.91`) |
-| **Gaseous Pollutants (SO₂, NO₂, O₃, CO)** | **SO₂: 17.25 \| O₃: 78.13 µg/m³** | **Cairo & Giza** lead in combustion gases (`SO₂: 46.03`, `NO₂: 31.39`); **Red Sea** leads in Ozone (`104.5` in 2025) |
-| **Wind Speed, Gusts & Pressure** | **12.30 \| 25.16 km/h \| 1011.1 hPa** | **Red Sea** recorded peak wind gusts (`35.02 km/h`); overall wind speed dropped `-13.26%` YoY |
+  <section class="sec" id="excel">
+    <h2 class="rv">Excel executive dashboard</h2>
+    <p class="sub rv">Four interactive views with year and region slicers and a reset button. Select a view to zoom.</p>
+    <div class="gal rv" id="gx"></div>
+    <p class="dl"><a class="btn" href="03_Dashboards/Excel/04_AtmosX_Excel_Project.xlsm" download>Download the Excel project (.xlsm)</a></p>
+  </section>
 
-## 📈 Excel Executive Dashboard Previews
+  <section class="sec" id="powerbi">
+    <h2 class="rv">Power BI interactive suite</h2>
+    <p class="sub rv">Eight views: live Cairo weather, weather analytics, air quality, pollutants, wind, climate change, an executive summary and a WHO guideline tooltip.</p>
+    <div class="gal rv" id="gb"></div>
+    <p class="dl"><a class="btn" href="03_Dashboards/PowerBI/05_AtmosX_PowerBI_Dashboard.pbix" download>Download the Power BI file (.pbix)</a></p>
+  </section>
 
-<details open>
-<summary><strong>Click to expand/collapse Excel Dashboard Pages (4 Views)</strong></summary>
-<br>
+  <section class="sec" id="team">
+    <h2 class="rv">The DATA NOVA team</h2>
+    <p class="sub rv">DEPI Data Analysis Track, under the guidance of <b>Eng. Kareem Bakli</b>.</p>
+    <div class="gr" id="tmg"></div>
+  </section>
 
-| 1. Executive Overview | 2. Air Quality Trends |
-| :---: | :---: |
-| ![Excel Overview](05_Assets/Excel_Previews/1_Overview.jpg) | ![Excel Air Quality](05_Assets/Excel_Previews/2_Air_Quality.jpg) |
+  <footer>Atmos-X · DATA NOVA Team · Source: Open-Meteo · Period 2024–2025 · Scope: 9 governorates</footer>
 
-| 3. Weather & Climate | 4. Governorates Comparison |
-| :---: | :---: |
-| ![Excel Weather](05_Assets/Excel_Previews/3_Weather_Climate.jpg) | ![Excel Governorates](05_Assets/Excel_Previews/4_Governorates.jpg) |
+  <div id="ct">
+    <button onclick="goSlide(-1)" aria-label="Previous">‹</button>
+    <span id="sn">1/8</span>
+    <button onclick="goSlide(1)" aria-label="Next">›</button>
+    <button onclick="togglePres()" aria-label="Exit">✕</button>
+  </div>
 
-</details>
+  <div id="lb">
+    <button class="lb1" onclick="closeLB()" aria-label="Close">✕</button>
+    <button class="ar l" onclick="stepLB(-1)" aria-label="Previous">‹</button>
+    <div id="sg"><img id="li" alt=""></div>
+    <button class="ar r" onclick="stepLB(1)" aria-label="Next">›</button>
+    <div class="lbf"><span id="lc"></span><button onclick="zoomLB()">Zoom</button></div>
+  </div>
 
-## 🖥️ Power BI Dashboard Previews
+  <script>
+    const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+    const X="05_Assets/Excel_Previews/";
+    const P="05_Assets/PowerBI_Previews/";
+    const L="05_Assets/Pipeline/";
+    const GAL={
+      xl:[
+        [X+"1_Overview.jpg","1. Executive Overview"],
+        [X+"2_Air_Quality.jpg","2. Air Quality Trends"],
+        [X+"3_Weather_Climate.jpg","3. Weather & Climate"],
+        [X+"4_Governorates.jpg","4. Governorates Comparison"]
+      ],
+      bi:[
+        [P+"1_Intro.jpeg","1. Intro & Live Overview"],
+        [P+"2_Weather.jpeg","2. Weather Analytics"],
+        [P+"3_Air_Quality.jpeg","3. Air Quality & Particulates"],
+        [P+"4_Air_Pollutants.jpeg","4. Air Pollutants (Gases & Dust)"],
+        [P+"5_Wind_Condition.jpeg","5. Wind Condition Analysis"],
+        [P+"6_Climate_Change.jpeg","6. Climate Change (2024 vs. 2025)"],
+        [P+"7_Info.jpeg","7. Executive Summary & Recommendations"],
+        [P+"8_Tooltip.jpeg","8. WHO Annual Guideline Tooltip"]
+      ],
+      pp:[
+        [L+"PowerQuery_GroupBy.jpg","Power Query: Grouped Rows"],
+        [L+"Model_StarSchema.jpeg","Core Star Schema"],
+        [L+"Model_UI_Live.jpeg","UI & Live Data tables"],
+        [L+"measures.jpeg","Data Model & Measures Hierarchy"],
+        [L+"TMDL.jpeg","TMDL Script & Measures"],
+        [L+"governorate_comparison.jpeg","Python EDA: Governorate Comparison (Air Quality & Weather)"],
+        [L+"monthly_pm25_heatmap.jpeg","Python EDA: Monthly PM2.5 Heatmap (2024–2025)"]
+      ]
+    };
+    const pimg=i=>`<img class="pi" loading="lazy" data-g="pp" data-i="${i}" src="${GAL.pp[i][0]}" alt="${GAL.pp[i][1]}">`;
+    const mk=(id,g)=>$(id).innerHTML=GAL[g].map((x,i)=>`<figure class="g th" data-g="${g}" data-i="${i}"><img loading="lazy" src="${x[0]}" alt="${x[1]}"><figcaption>${x[1]}</figcaption></figure>`).join("");
+    mk("#gx","xl");mk("#gb","bi");
 
-<details open>
-<summary><strong>Click to expand/collapse Power BI Report Pages (8 Views)</strong></summary>
-<br>
+    /* KPIs */
+    const K=[["Avg US AQI",74.92,2,"","+5.9% YoY · cleanest: Matrouh 49.74"],["Avg temperature",23.68,2,"°C","Summer 30.7°C · Winter 16.2°C"],["Avg humidity",52.40,2,"%","−0.97% temp YoY"],["PM2.5",19.59,2,"µg/m³","Particulates"],["PM10",52.81,2,"µg/m³","Aswan 202.91 · AQI 134.81"],["SO₂",17.25,2,"µg/m³","Cairo & Giza 46.03"],["Ozone O₃",78.13,2,"µg/m³","Red Sea 104.5 in 2025"],["NO₂ peak",31.39,2,"µg/m³","Cairo & Giza"],["Wind speed (10 m)",12.30,2,"km/h","−13.26% YoY"],["Wind gusts",25.16,2,"km/h","Red Sea peak 35.02"],["Surface pressure",1011.1,1,"hPa","Average 2024–2025"]];
+    $("#kp").innerHTML=K.map(k=>`<div class="g k rv"><small>${k[0]}</small><div class="v"><b class="n" data-t="${k[1]}" data-d="${k[2]}">0</b><i>${k[3]}</i></div><em>${k[4]}</em></div>`).join("");
+    const Y=[["US AQI",72.76,77.07],["PM2.5",19.04,20.16],["SO₂",14.03,20.46],["Ozone",76.10,80.16],["Dust",61.37,49.97],["Cloud cover",16.87,20.21],["Wind 10 m",13.17,11.42],["Temp °C",23.80,23.56]];
+    $("#yy").insertAdjacentHTML("beforeend",Y.map(y=>{const m=Math.max(y[1],y[2]),d=(y[2]-y[1])/y[1]*100;return`<div class="yr"><span>${y[0]}</span><div><div class="bar a4"><i style="--w:${y[1]/m*100}%"></i></div><div class="bar a5"><i style="--w:${y[2]/m*100}%"></i></div></div><b class="${d>0?"up":"dn"}">${d>0?"+":""}${d.toFixed(1)}%</b></div>`}).join(""));
 
-| 1. Intro & Live Overview | 2. Weather Analytics |
-| :---: | :---: |
-| ![Intro](05_Assets/PowerBI_Previews/1_Intro.jpeg) | ![Weather](05_Assets/PowerBI_Previews/2_Weather.jpeg) |
+    /* Accordion */
+    const Q=[["Which governorates have the cleanest and the most polluted air?","Matrouh is the cleanest with an average US AQI of 49.74. Aswan is the most polluted at 134.81, with PM10 of 202.91 µg/m³ driven by desert dust."],["How did air quality change from 2024 to 2025?","Average US AQI rose 5.9%, from 72.76 to 77.07. PM2.5 rose 5.9% as well, while dust fell 18.6%."],["Where are combustion gases concentrated?","Cairo and Giza lead with SO₂ of 46.03 and NO₂ of 31.39 µg/m³. Alexandria’s SO₂ jumped from 15.1 in 2024 to 36.8 in 2025."],["Which governorates lead on ozone and wind extremes?","Red Sea records the highest ozone, 104.5 µg/m³ in 2025, and the peak wind gusts, 35.02 km/h."],["How did the climate shift between the two years?","Cloud cover rose 19.80%, wind speed dropped 13.26%, vapour pressure fell 3.94%, and temperature dipped 0.97% from 23.80 to 23.56 °C."]];
+    $("#qa").innerHTML=Q.map(q=>`<div class="ac rv"><button>${q[0]}</button><div><p>${q[1]}</p></div></div>`).join("");
+    $$(".ac button").forEach(b=>b.onclick=()=>{const a=b.parentNode,o=a.classList.contains("o");$$(".ac").forEach(x=>x.classList.remove("o"));if(!o)a.classList.add("o")});
 
-| 3. Air Quality & Particulates | 4. Air Pollutants (Gases & Dust) |
-| :---: | :---: |
-| ![Air Quality](05_Assets/PowerBI_Previews/3_Air_Quality.jpeg) | ![Air Pollutants](05_Assets/PowerBI_Previews/4_Air_Pollutants.jpeg) |
+    /* Interactive Map: AQI Only + Clean Non-Overlapping Labels Positioned Inside Egypt */
+    const G=[
+      ["Matrouh","Coastal",49.74,48.30,51.18,95,68,12,"start"],
+      ["Alexandria","Coastal",62.73,60.90,64.56,232,50,-12,"end"],
+      ["Beheira","Agricultural",66.10,64.20,68.00,244,76,-12,"end"],
+      ["Dakahlia","Agricultural",66.91,65.00,68.82,276,62,12,"start"],
+      ["Sharqia","Agricultural",71.12,69.10,73.14,292,88,12,"start"],
+      ["Cairo","Industrial",78.32,76.05,80.59,276,116,12,"start"],
+      ["Giza","Industrial",78.32,76.10,80.54,254,128,-12,"end"],
+      ["Red Sea","Coastal",66.26,64.35,68.17,366,225,-12,"end"],
+      ["Aswan","Desert",134.81,130.95,138.67,330,326,-12,"end"]
+    ];
+    const cat=a=>a<=50?"Good":a<=100?"Moderate":"Unhealthy for Sensitive Groups";
+    $("#sv").insertAdjacentHTML("beforeend",G.map((g,i)=>`<g class="pt" data-i="${i}" tabindex="0"><circle class="p" cx="${g[5]}" cy="${g[6]}" r="5"/><circle class="c" cx="${g[5]}" cy="${g[6]}" r="6"/><text x="${g[5]+g[7]}" y="${g[6]+4}" text-anchor="${g[8]}">${g[0]}</text></g>`).join(""));
+    function sel(i){
+      const g=G[i],diff=((g[4]-g[3])/g[3]*100).toFixed(1);
+      $$(".pt").forEach((p,j)=>p.classList.toggle("on",j==i));
+      $("#pn").innerHTML=`
+        <h3 style="color:var(--c);font-size:1.7rem;margin-bottom:4px">${g[0]}</h3>
+        <p style="color:var(--mu);margin-bottom:14px">${g[1]} region · ${cat(g[2])}</p>
+        <div class="pb">
+          <div><span>US AQI · 2024 vs 2025</span><b class="${diff>0?'up':'dn'}">${diff>0?'+':''}${diff}% YoY</b></div>
+          <div style="font-size:.82rem;color:var(--mu);margin-top:10px"><span>2024 Average</span><b>${g[3].toFixed(2)}</b></div>
+          <div class="bar"><i style="background:var(--mu)"></i></div>
+          <div style="font-size:.82rem;color:var(--c);margin-top:8px"><span>2025 Average</span><b>${g[4].toFixed(2)}</b></div>
+          <div class="bar"><i style="background:linear-gradient(90deg,var(--b),var(--c))"></i></div>
+        </div>
+        <p style="font-size:.88rem;color:var(--mu);margin-top:8px">2-Year Combined Average US AQI: <b style="color:var(--tx)">${g[2]}</b></p>
+      `;
+      const f=$$("#pn .bar i");
+      f[0].offsetWidth;
+      requestAnimationFrame(()=>{
+        f[0].style.width=Math.min(g[3]/150*100,100)+"%";
+        f[1].style.width=Math.min(g[4]/150*100,100)+"%";
+      });
+    }
+    $$(".pt").forEach(p=>{
+      const idx=+p.dataset.i;
+      p.onmouseenter=()=>sel(idx);
+      p.onclick=()=>sel(idx);
+      p.onkeydown=e=>e.key=="Enter"&&sel(idx);
+    });
+    sel(8);
 
-| 5. Wind Condition Analysis | 6. Climate Change (2024 vs. 2025) |
-| :---: | :---: |
-| ![Wind Condition](05_Assets/PowerBI_Previews/5_Wind_Condition.jpeg) | ![Climate Change](05_Assets/PowerBI_Previews/6_Climate_Change.jpeg) |
+    /* Pipeline tabs */
+    const RAW="https://raw.githubusercontent.com/salahaldienahmed/Atmos-X-Egypt/main/";
+    const PY=["02_Scripts/Python/01_Data_Extraction_and_Export.py","02_Scripts/Python/02_Data_Cleaning.py"];
+    const SQ=["02_Scripts/SQL/03_ETL_SQL_Pipeline.sql"];
+    const cbox=fs=>`<div class="cb"><div class="ch">${fs.map((f,i)=>`<button data-f="${f}"${i?"":' class="on"'}>${f.split("/").pop()}</button>`).join("")}<button class="cp">Copy</button></div><pre>Loading…</pre></div>`;
+    const T=[
+      ["01 Python Extraction & EDA",`<h3>Automated extraction, cleaning & visualization in Python</h3><p><code>02_Scripts/Python/</code></p><ul><li>Pulls hourly weather, hourly air quality and daily data for all 9 governorates</li><li>Exports to <code>01_Data/01_Raw</code> and cleans via <code>02_Data_Cleaning.py</code></li><li>Exploratory visualizations via <a href="https://github.com/salahaldienahmed/Atmos-X-Egypt/blob/main/02_Scripts/Python/03_Data_Visualization.ipynb" target="_blank" rel="noopener"><code>03_Data_Visualization.ipynb</code></a> (Pandas & Matplotlib)</li></ul>${cbox(PY)}<div class="gr g3" style="margin-top:16px"><div><b style="color:var(--c)">Governorate Comparison (Air Quality & Weather)</b>${pimg(5)}</div><div><b style="color:var(--c)">Monthly PM2.5 Heatmap (2024–2025)</b>${pimg(6)}</div></div>`],
+      ["02 SQL Server ETL",`<h3>Union, join and standardize (T-SQL)</h3><p><code>02_Scripts/SQL/03_ETL_SQL_Pipeline.sql</code></p><ul><li>Combines split raw files with <code>UNION ALL</code> and joins weather, air quality and daily tables</li><li>Final output: <code>01_Data/02_Cleaned/AtmosX_Egypt_Clean_Dataset.zip</code></li></ul>${cbox(SQ)}`],
+      ["03 Power Query (M)",`<h3>Pre-processing with Grouped Rows</h3><p>The <b>Grouped Rows</b> step aggregates hourly data into daily averages per governorate. Measures kept: Avg_PM10, Avg_PM2_5, Avg_CO, Avg_NO2 and Avg_O3.</p><div class="st"><span><b>100%</b>Valid</span><span><b>0%</b>Error</span><span><b>0%</b>Empty</span></div>${pimg(0)}`],
+      ["04 Data Modeling, DAX & TMDL",`<h3>Star schema, UI tables, measures hierarchy & TMDL</h3><div class="gr g3"><div><b style="color:var(--c)">Core Star Schema</b><div class="tg"><u>Fact_Weather</u><u>Dim_Date</u><u>Dim_Governorate</u><u>Dim_WeatherCode</u><u>Dim_AQI_Category</u></div>${pimg(1)}</div><div><b style="color:var(--c)">UI & Live Data</b><div class="tg"><u>Current_Weather</u><u>UI_AQI_Legend</u><u>UI_PM10_Legend</u><u>UI_PM25_Legend</u><u>UI_Pollutants</u></div>${pimg(2)}</div></div><div class="gr g3" style="margin-top:14px"><div><b style="color:var(--c)">Measures Hierarchy</b>${pimg(3)}</div><div><b style="color:var(--c)">TMDL Definitions</b>${pimg(4)}</div></div><p style="margin-top:12px">DAX measures and TMDL definitions organize KPIs across folders (01- Air Quality through 08- Climate Change), YoY growth, and WHO thresholds.</p>`],
+      ["05 Excel",`<h3>Macro-enabled executive dashboard</h3><ul><li>4 interactive views: Overview, Air Quality, Weather & Climate, Governorates</li><li>Year and region-type slicers with a Reset Filters button</li></ul><p><a class="btn" href="#excel" style="margin-top:12px">Open the Excel gallery</a></p>`],
+      ["06 Power BI",`<h3>Interactive analytical suite</h3><ul><li>8 report pages plus a WHO guideline tooltip</li><li>Live Cairo weather card, YoY growth measures and AQI, PM2.5, PM10 and pollutant legends</li></ul><p><a class="btn" href="#powerbi" style="margin-top:12px">Open the Power BI gallery</a></p>`]
+    ];
+    $("#tb").innerHTML=T.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join("");
+    $("#tc").innerHTML=T.map(t=>`<div class="tp">${t[1]}</div>`).join("");
+    function tab(i){$$("#tb button").forEach((b,j)=>b.classList.toggle("on",j==i));$$(".tp").forEach((p,j)=>p.classList.toggle("on",j==i))}
+    $$("#tb button").forEach(b=>b.onclick=()=>tab(+b.dataset.i));tab(0);
+    $$(".cb").forEach(b=>{
+      const bs=[...b.querySelectorAll("button[data-f]")],pre=b.querySelector("pre");
+      const ld=f=>{
+        pre.textContent="Loading "+f+"…";
+        fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch(RAW+f).then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>pre.textContent=t).catch(()=>pre.textContent="Could not load "+f+" in this view.");
+      };
+      bs.forEach(x=>x.onclick=()=>{bs.forEach(y=>y.classList.remove("on"));x.classList.add("on");ld(x.dataset.f)});
+      ld(bs[0].dataset.f);
+      b.querySelector(".cp").onclick=e=>{try{navigator.clipboard.writeText(pre.textContent)}catch(_){}e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1400)};
+    });
+    addEventListener("scroll",()=>{const h=document.documentElement;$("#pg").style.width=scrollY/(h.scrollHeight-h.clientHeight)*100+"%"},{passive:true});
 
-| 7. Executive Summary & Recommendations | 8. WHO Annual Guideline Tooltip |
-| :---: | :---: |
-| ![Info](05_Assets/PowerBI_Previews/7_Info.jpeg) | <img src="05_Assets/PowerBI_Previews/8_Tooltip.jpeg" width="380"> |
+    /* Team (Single Row + Aligned Baselines) */
+    const M=[
+      ["Salah Al-Dien Ahmed","Team Leader & Data Analyst","Project Management, Power Query, Data Modeling, Excel Dashboard, UI/UX, GitHub & Web Portfolio"],
+      ["Abdelrhman Mohamed Sharaf","Data Engineer","Data Pre-processing, Python Data Visualization & SQL Server ETL (Joins & Unions)"],
+      ["Mohamed Osama Roshdy","BI Developer","Python Data Collection, DAX / TMDL Engineering & Power BI Dashboards"],
+      ["Ahmed Ekramy Elnaggar","Business / Research Analyst","Domain Research, Problem & Solution Mapping & Documentation"],
+      ["Mostafa Mohamed Gaber","QA / Research Analyst","Domain Research, Data Validation & KPI Identification"]
+    ];
+    $("#tmg").innerHTML=M.map(m=>`<div class="g tm rv"><div class="av">${m[0].split(" ").slice(0,2).map(w=>w[0]).join("")}</div><b>${m[0]}</b><small>${m[1]}</small><p>${m[2]}</p></div>`).join("");
 
-</details>
+    /* Reveal + counters */
+    function cnt(e){const t=+e.dataset.t,d=+e.dataset.d,s=performance.now();(function f(n){const p=Math.min((n-s)/1600,1);e.textContent=(t*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s)}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains("in")){e.target.classList.add("in");e.target.querySelectorAll(".n").forEach(cnt)}}),{threshold:.15});
+    $$(".rv").forEach(e=>io.observe(e));
 
-## 🧩 Pipeline, Python EDA, Modeling & TMDL Visuals
+    /* Lightbox */
+    let lg="xl",li=0;const lb=$("#lb");
+    function showLB(){const x=GAL[lg][li];$("#li").src=x[0];$("#li").alt=x[1];$("#lc").textContent=x[1]+"  ("+(li+1)+"/"+GAL[lg].length+")";lb.classList.remove("z")}
+    function openLB(g,i){lg=g;li=i;showLB();lb.classList.add("on")}
+    function closeLB(){lb.classList.remove("on","z")}
+    function stepLB(d){li=(li+d+GAL[lg].length)%GAL[lg].length;showLB()}
+    function zoomLB(){lb.classList.toggle("z")}
+    $("#li").onclick=zoomLB;
+    document.addEventListener("click",e=>{const t=e.target.closest("[data-g]");if(t)openLB(t.dataset.g,+t.dataset.i)});
 
-<details open>
-<summary><strong>Click to expand/collapse Pipeline, Python EDA, Star Schema & TMDL Visuals</strong></summary>
-<br>
+    /* Presentation mode */
+    const SL=$$(".sec");let cur=0;
+    function here(){let b=0,m=1e9;SL.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top);if(d<m){m=d;b=i}});return b}
+    function goSlide(d){cur=Math.max(0,Math.min(SL.length-1,here()+d));SL[cur].scrollIntoView({behavior:"smooth"});$("#sn").textContent=(cur+1)+"/"+SL.length}
+    function togglePres(){const on=document.body.classList.toggle("pres");$("#pb").style.display=on?"none":"";if(on){cur=here();$("#sn").textContent=(cur+1)+"/"+SL.length}}
+    addEventListener("scroll",()=>{if(document.body.classList.contains("pres"))$("#sn").textContent=(here()+1)+"/"+SL.length},{passive:true});
+    document.addEventListener("keydown",e=>{
+      if(lb.classList.contains("on")){if(e.key=="Escape")closeLB();if(e.key=="ArrowRight")stepLB(1);if(e.key=="ArrowLeft")stepLB(-1);return}
+      if(document.body.classList.contains("pres")){if(e.key=="Escape")togglePres();if(e.key=="ArrowRight"||e.key=="PageDown"){e.preventDefault();goSlide(1)}if(e.key=="ArrowLeft"||e.key=="PageUp"){e.preventDefault();goSlide(-1)}}
+    });
 
-| Python EDA: Governorate Comparison | Python EDA: Monthly PM2.5 Heatmap |
-| :---: | :---: |
-| ![Governorate Comparison](05_Assets/Pipeline/governorate_comparison.jpeg) | ![Monthly PM2.5 Heatmap](05_Assets/Pipeline/monthly_pm25_heatmap.jpeg) |
-
-| Power Query: Grouped Rows | Core Star Schema |
-| :---: | :---: |
-| ![Power Query Group By](05_Assets/Pipeline/PowerQuery_GroupBy.jpg) | ![Star Schema](05_Assets/Pipeline/Model_StarSchema.jpeg) |
-
-| UI & Live Data Tables | Measures & Folders Hierarchy |
-| :---: | :---: |
-| ![UI & Live Data](05_Assets/Pipeline/Model_UI_Live.jpeg) | ![Measures Hierarchy](05_Assets/Pipeline/measures.jpeg) |
-
-| TMDL Definitions & Measures | |
-| :---: | :---: |
-| <img src="05_Assets/Pipeline/TMDL.jpeg" width="520"> | |
-
-</details>
-
-## 📋 Work Plan
-1. **Requirement Gathering & Domain Research:** Defining project scope, target audience, and key environmental problems across 9 Egyptian governorates.
-2. **Data Collection:** Automated hourly and daily data extraction from Open-Meteo API using Python.
-3. **Data Pre-processing & Integration:** Cleaning, uniting (`UNION ALL`), and joining datasets using Python, SQL, and Power Query (M-code).
-4. **Data Modeling:** Designing a clean **Star Schema** (`Fact_Weather` connected to `Dim_Date`, `Dim_Governorate`, `Dim_WeatherCode`, and `Dim_AQI_Category`) plus dedicated UI & Live Data tables.
-5. **Calculations & DAX:** Formulating DAX measures and TMDL structures for YoY comparisons, WHO thresholds, and environmental KPIs.
-6. **UI/UX Design & Dashboarding:** Designing customized Glassmorphism / Dark UI templates and building final interactive dashboards in Excel and Power BI.
-
-## 👥 Team Members & Roles
-- **Abdelrhman Mohamed Sharaf (Data Engineer):** Data Pre-processing, Data Integration using SQL (Joins & Unions), and Data Visualization using Python.
-- **Ahmed Ekramy Elnaggar (Business / Research Analyst):** Domain Research, Identifying Environmental Problems & Solutions, Business Requirements Gathering, and Documentation.
-- **Mohamed Osama Roshdy (BI Developer):** Data Collection via Python, DAX/TMDL Development, Data Visualization, and Power BI Dashboard Engineering.
-- **Mostafa Mohamed Gaber (Quality Assurance / Research Analyst):** Domain Research, Data Validation, KPI Identification, and Assisting in Problem-Solving Strategies.
-- **Salah Al-Dien Ahmed Salah (Team Leader & Data Analyst):** Project Management, Workflow Verification, Data Pre-processing via Power Query (Excel & Power BI), Data Modeling, Excel Executive Dashboard Design, UI/UX Development, GitHub Repository Management, and Interactive Web Portfolio.
-
-## 🎓 Instructor
-**Eng. Kareem Bakli**
-
-## 📂 Project Files & Repository Structure
-- `01_Data/01_Raw/`: Raw extracted CSV files (`AirQuality`, `Weather`, `Daily`).
-- `01_Data/02_Cleaned/AtmosX_Egypt_Clean_Dataset.zip`: Final unified and cleaned analytical dataset.
-- `02_Scripts/Python/01_Data_Extraction_and_Export.py`: Automated API extraction script for weather, air quality, and daily data.
-- `02_Scripts/Python/02_Data_Cleaning.py`: Python cleaning and preprocessing pipeline.
-- `02_Scripts/Python/03_Data_Visualization.ipynb`: Python exploratory data analysis (EDA) & visualization notebook (governorate comparison & monthly PM2.5 heatmap).
-- `02_Scripts/SQL/03_ETL_SQL_Pipeline.sql`: SQL Server ETL script (unions, joins, and date standardization).
-- `03_Dashboards/Excel/04_AtmosX_Excel_Project.xlsm`: Macro-enabled Excel Executive Dashboard (4 interactive views).
-- `03_Dashboards/PowerBI/05_AtmosX_PowerBI_Dashboard.pbix`: Final interactive Power BI analytical dashboard (8 views + WHO tooltip).
-- `04_Presentation/`: Final project defense presentation slide deck.
-- `05_Assets/`: Logos (`Logos/`), Excel dashboard previews (`Excel_Previews/`), pipeline/EDA/model/TMDL visuals (`Pipeline/`), and Power BI report previews (`PowerBI_Previews/`).
+    /* Atmospheric particles */
+    const c=$("#cv"),x=c.getContext("2d");let W,H,pts=[];
+    function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+    for(let i=0;i<70;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2+.6});
+    (function loop(){x.clearRect(0,0,W,H);pts.forEach((p,i)=>{p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle="rgba(50,213,245,.45)";x.fill();for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle="rgba(22,139,255,"+(.18*(1-d/120))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(loop)})();
+  </script>
+</body>
+</html>
