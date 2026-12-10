@@ -31,7 +31,7 @@ An end-to-end data analytics project aimed at monitoring, evaluating, and compar
 
 ```mermaid
 flowchart LR
-    A([Python API\nExtraction]) --> B[(Python Cleaning &\nSQL ETL Pipeline)]
+    A([Python API\nExtraction]) --> B[(Python Cleaning, EDA &\nSQL ETL Pipeline)]
     B --> C{{Power Query\nM-Code}}
     C --> D[(Star Schema\nModeling & DAX/TMDL)]
     D --> E([Excel Executive\nDashboard])
@@ -96,11 +96,15 @@ flowchart LR
 
 </details>
 
-## 🧩 Pipeline, Modeling & TMDL Visuals
+## 🧩 Pipeline, Python EDA, Modeling & TMDL Visuals
 
 <details open>
-<summary><strong>Click to expand/collapse Pipeline, Star Schema & TMDL Visuals</strong></summary>
+<summary><strong>Click to expand/collapse Pipeline, Python EDA, Star Schema & TMDL Visuals</strong></summary>
 <br>
+
+| Python EDA: Governorate Comparison | Python EDA: Monthly PM2.5 Heatmap |
+| :---: | :---: |
+| ![Governorate Comparison](05_Assets/Pipeline/governorate_comparison.jpeg) | ![Monthly PM2.5 Heatmap](05_Assets/Pipeline/monthly_pm25_heatmap.jpeg) |
 
 | Power Query: Grouped Rows | Core Star Schema |
 | :---: | :---: |
@@ -139,8 +143,9 @@ flowchart LR
 - `01_Data/02_Cleaned/AtmosX_Egypt_Clean_Dataset.zip`: Final unified and cleaned analytical dataset.
 - `02_Scripts/Python/01_Data_Extraction_and_Export.py`: Automated API extraction script for weather, air quality, and daily data.
 - `02_Scripts/Python/02_Data_Cleaning.py`: Python cleaning and preprocessing pipeline.
+- `02_Scripts/Python/03_Data_Visualization.ipynb`: Python exploratory data analysis (EDA) & visualization notebook (governorate comparison & monthly PM2.5 heatmap).
 - `02_Scripts/SQL/03_ETL_SQL_Pipeline.sql`: SQL Server ETL script (unions, joins, and date standardization).
 - `03_Dashboards/Excel/04_AtmosX_Excel_Project.xlsm`: Macro-enabled Excel Executive Dashboard (4 interactive views).
 - `03_Dashboards/PowerBI/05_AtmosX_PowerBI_Dashboard.pbix`: Final interactive Power BI analytical dashboard (8 views + WHO tooltip).
 - `04_Presentation/`: Final project defense presentation slide deck.
-- `05_Assets/`: Logos (`Logos/`), Excel dashboard previews (`Excel_Previews/`), pipeline/model/TMDL visuals (`Pipeline/`), and Power BI report previews (`PowerBI_Previews/`).
+- `05_Assets/`: Logos (`Logos/`), Excel dashboard previews (`Excel_Previews/`), pipeline/EDA/model/TMDL visuals (`Pipeline/`), and Power BI report previews (`PowerBI_Previews/`).
