@@ -374,11 +374,11 @@
 
     /* Pipeline tabs */
     const RAW="https://raw.githubusercontent.com/salahaldienahmed/Atmos-X-Egypt/main/";
-    const PY=["02_Scripts/Python/01_Data_Extraction_and_Export.py","02_Scripts/Python/02_Data_Cleaning.py"];
+    const PY=["02_Scripts/Python/01_Data_Extraction_and_Export.py","02_Scripts/Python/02_Data_Cleaning.py","02_Scripts/Python/03_Data_Visualization.ipynb"];
     const SQ=["02_Scripts/SQL/03_ETL_SQL_Pipeline.sql"];
     const cbox=fs=>`<div class="cb"><div class="ch">${fs.map((f,i)=>`<button data-f="${f}"${i?"":' class="on"'}>${f.split("/").pop()}</button>`).join("")}<button class="cp">Copy</button></div><pre>Loading…</pre></div>`;
     const T=[
-      ["01 Python Extraction & EDA",`<h3>Automated extraction, cleaning & visualization in Python</h3><p><code>02_Scripts/Python/</code></p><ul><li>Pulls hourly weather, hourly air quality and daily data for all 9 governorates</li><li>Exports to <code>01_Data/01_Raw</code> and cleans via <code>02_Data_Cleaning.py</code></li><li>Exploratory visualizations via <a href="https://github.com/salahaldienahmed/Atmos-X-Egypt/blob/main/02_Scripts/Python/03_Data_Visualization.ipynb" target="_blank" rel="noopener"><code>03_Data_Visualization.ipynb</code></a> (Pandas & Matplotlib)</li></ul>${cbox(PY)}<div class="gr g3" style="margin-top:16px"><div><b style="color:var(--c)">Governorate Comparison (Air Quality & Weather)</b>${pimg(5)}</div><div><b style="color:var(--c)">Monthly PM2.5 Heatmap (2024–2025)</b>${pimg(6)}</div></div>`],
+      ["01 Python Extraction & EDA",`<h3>Automated extraction, cleaning & visualization in Python</h3><p><code>02_Scripts/Python/</code></p><ul><li>Pulls hourly weather, hourly air quality and daily data for all 9 governorates</li><li>Exports to <code>01_Data/01_Raw</code> and cleans via <code>02_Data_Cleaning.py</code></li><li>Exploratory visualizations via <a href="https://github.com/salahaldienahmed/Atmos-X-Egypt/blob/main/02_Scripts/Python/03_Data_Visualization.ipynb" target="_blank" rel="noopener"><code>03_Data_Visualization.ipynb</code></a> (Pandas & Matplotlib)</li></ul>${cbox(PY)}<div id="py-viz" class="gr g3" style="margin-top:16px;display:none"><div><b style="color:var(--c)">Governorate Comparison (Air Quality & Weather)</b>${pimg(5)}</div><div><b style="color:var(--c)">Monthly PM2.5 Heatmap (2024–2025)</b>${pimg(6)}</div></div>`],
       ["02 SQL Server ETL",`<h3>Union, join and standardize (T-SQL)</h3><p><code>02_Scripts/SQL/03_ETL_SQL_Pipeline.sql</code></p><ul><li>Combines split raw files with <code>UNION ALL</code> and joins weather, air quality and daily tables</li><li>Final output: <code>01_Data/02_Cleaned/AtmosX_Egypt_Clean_Dataset.zip</code></li></ul>${cbox(SQ)}`],
       ["03 Power Query (M)",`<h3>Pre-processing with Grouped Rows</h3><p>The <b>Grouped Rows</b> step aggregates hourly data into daily averages per governorate. Measures kept: Avg_PM10, Avg_PM2_5, Avg_CO, Avg_NO2 and Avg_O3.</p><div class="st"><span><b>100%</b>Valid</span><span><b>0%</b>Error</span><span><b>0%</b>Empty</span></div>${pimg(0)}`],
       ["04 Data Modeling, DAX & TMDL",`<h3>Star schema, UI tables, measures hierarchy & TMDL</h3><div class="gr g3"><div><b style="color:var(--c)">Core Star Schema</b><div class="tg"><u>Fact_Weather</u><u>Dim_Date</u><u>Dim_Governorate</u><u>Dim_WeatherCode</u><u>Dim_AQI_Category</u></div>${pimg(1)}</div><div><b style="color:var(--c)">UI & Live Data</b><div class="tg"><u>Current_Weather</u><u>UI_AQI_Legend</u><u>UI_PM10_Legend</u><u>UI_PM25_Legend</u><u>UI_Pollutants</u></div>${pimg(2)}</div></div><div class="gr g3" style="margin-top:14px"><div><b style="color:var(--c)">Measures Hierarchy</b>${pimg(3)}</div><div><b style="color:var(--c)">TMDL Definitions</b>${pimg(4)}</div></div><p style="margin-top:12px">DAX measures and TMDL definitions organize KPIs across folders (01- Air Quality through 08- Climate Change), YoY growth, and WHO thresholds.</p>`],
@@ -392,8 +392,17 @@
     $$(".cb").forEach(b=>{
       const bs=[...b.querySelectorAll("button[data-f]")],pre=b.querySelector("pre");
       const ld=f=>{
+        const viz=b.nextElementSibling&&b.nextElementSibling.id==="py-viz"?b.nextElementSibling:null;
+        if(viz)viz.style.display=f.endsWith(".ipynb")?"":"none";
         pre.textContent="Loading "+f+"…";
-        fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch(RAW+f).then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>pre.textContent=t).catch(()=>pre.textContent="Could not load "+f+" in this view.");
+        fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>fetch(RAW+f).then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>{
+          if(f.endsWith(".ipynb")){
+            try{
+              const nb=JSON.parse(t);
+              pre.textContent=nb.cells.filter(c=>c.cell_type==="code"&&c.source.join("").trim()).map((c,i)=>`# --- Cell ${i+1} ---\n`+c.source.join("")).join("\n\n");
+            }catch(_){pre.textContent=t}
+          }else{pre.textContent=t}
+        }).catch(()=>pre.textContent="Could not load "+f+" in this view.");
       };
       bs.forEach(x=>x.onclick=()=>{bs.forEach(y=>y.classList.remove("on"));x.classList.add("on");ld(x.dataset.f)});
       ld(bs[0].dataset.f);
